@@ -90,7 +90,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT7</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT8</small></h1>
 
 
 
@@ -600,7 +600,7 @@ function stepProgress() {
   }
 }
 function stepClockRefresh() {
-  var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG;
+  var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
   if (!t || !stepW) { return; }
   live = (t.phase === 'running' || t.phase === 'paused') && !!t.sched && !!t.runKey;
   same = live && stepKey(stepW) === t.runKey;
@@ -610,6 +610,7 @@ function stepClockRefresh() {
   orig = t.start - done;
   for (i = 0; i < stepW.rows.length; i++) { if (abs[i] !== null && !stepBlankRow(stepW.rows[i]) && rk(stepW.rows[i]) === 'timed' && abs[i] > last) { last = abs[i]; lastIdx = i; } }
   for (i = 0; i < stepW.rows.length; i++) { cidx.push(stepBlankRow(stepW.rows[i]) ? -1 : cc++); }
+  if (same) { for (k = 0; k < t.sched.length; k++) { pos[t.sched[k].k] = k; } }
   for (i = 0; i < stepW.rows.length; i++) {
     rf = stepRefs[i];
     if (!rf) { continue; }
@@ -621,6 +622,7 @@ function stepClockRefresh() {
       continue;
     }
     off = pauseShift(t, a, now);
+    if (t.gate && t.phase === 'paused' && t.pausedAt && pos[cidx[i]] !== undefined && pos[cidx[i]] > t.n && (t.pausedAt - t.start) >= a) { off += now - t.pausedAt; }
     if (a === 0 && kd === 'timed') { rf.ck.textContent = 'Started'; rf.ck.className = 'sc done'; rf.at.title = ''; continue; }
     rf.at.textContent = (kd === 'check' ? 'Check at ' : (kd === 'rem' ? 'Reminder at ' : '')) + fmt(a + off) + (i === lastIdx ? ' - cooking finished' : '');
     rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : (off < 0 ? ('Planned ' + fmt(a) + ', minus ' + fmt(-off) + ' skipped') : '');
@@ -630,7 +632,7 @@ function stepClockRefresh() {
       if (isG) { rf.ck.textContent = 'waiting for you'; rf.ck.className = 'sc'; continue; }
     }
     if (t.skipped && t.skipped[cidx[i]]) { rf.ck.textContent = 'skipped'; rf.ck.className = 'sc done'; continue; }
-    if (t.start + a <= ref) { rf.ck.textContent = 'done'; rf.ck.className = 'sc done'; }
+    if (pos[cidx[i]] === undefined || pos[cidx[i]] < t.n) { rf.ck.textContent = 'done'; rf.ck.className = 'sc done'; }
     else { rf.ck.textContent = clockText(orig + a + off); rf.ck.className = 'sc'; }
   }
   sbPause.hidden = !(t.phase === 'running' || t.phase === 'paused');
