@@ -70,6 +70,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
 /* Edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
 #sbTab tr.sdone td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sdone textarea.sa, #sbTab tr.sdone input.sv, #sbTab tr.sdone select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sdone .sr, #sbTab tr.sdone .sc { color:#8c8c8c; font-weight:400; }
+#sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
@@ -97,7 +98,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT18</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT19</small></h1>
 
 
 
@@ -155,7 +156,7 @@ td.nx { white-space:pre-line; }
 <h3>Step table</h3>
 <ul>
 <li>Choose <b>Step table</b> in Ring Timing when a recipe has steps at uneven times, for example saute the onions, add the eggplant 5 minutes later and the zucchini 15 minutes after that. Equal intervals (every 5 minutes) stay under Equal interval.</li>
-<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The arrows move a row and the cross deletes it. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
+<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The arrows move a row and the cross deletes it. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
 <li>At the top of the table choose the <b>time unit</b> (seconds, minutes or hours) and how the times are counted. <b>The wait after the previous step</b> (the default) means each number is the wait since the step before, so 0, 5, 15 rings at 5 and 20 minutes. <b>Counted from the start</b> means each number is measured from when you press Start, so 0, 5, 15 rings at 5 and 15 minutes. The <b>Rings at</b> column shows the real time of each alarm so you can check it.</li>
 <li>A time with a colon is always hours and minutes: 1:30 is 1 hour 30 minutes. A plain number uses the unit you chose.</li>
 <li>A first time of 0 is the <b>starting step</b>. It does not ring. It shows as Now so you know what to do first. The Next alarm in column and the floating window show Now and Next while the timer runs.</li>
@@ -217,7 +218,7 @@ td.nx { white-space:pre-line; }
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" hidden>Pause</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared" disabled>Ingredients</button><button type="button" id="sbSrc" title="Show where this recipe comes from" disabled>Source</button></span></div>
-<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
+<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
@@ -489,13 +490,13 @@ var stepT = null, stepW = null, stepRefs = [];
 var sbBox = document.getElementById('stepBox'), sbBody = document.getElementById('sbBody'), sbUnit = document.getElementById('sbUnit'), sbBasis = document.getElementById('sbBasis');
 var sbReset = document.getElementById('sbReset'), sbDismiss = document.getElementById('sbDismiss'), sbNext = document.getElementById('sbNext'), sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
 function rk(r) { return (r && (r.k === 'check' || r.k === 'rem')) ? r.k : 'timed'; }
-function stepBlank() { return { a: '', v: '', k: 'timed', d: '' }; }
+function stepBlank() { return { a: '', v: '', k: 'timed', d: '', s: false }; }
 function stepDefault() { return { unit: 'minutes', basis: 'gap', rows: [stepBlank(), stepBlank(), stepBlank()] }; }
-function stepCopy(w) { return { unit: w.unit, basis: w.basis, rows: w.rows.map(function (r) { return { a: r.a, v: r.v, k: rk(r), d: r.d || '' }; }) }; }
+function stepCopy(w) { return { unit: w.unit, basis: w.basis, rows: w.rows.map(function (r) { return { a: r.a, v: r.v, k: rk(r), d: r.d || '', s: !!r.s }; }) }; }
 function stepSanitize(x) {
   var rows;
   if (!x || !Array.isArray(x.rows)) { return null; }
-  rows = x.rows.map(function (r) { return { a: String((r && r.a) || ''), v: String((r && r.v) || ''), k: rk(r), d: String((r && r.d) || '') }; });
+  rows = x.rows.map(function (r) { return { a: String((r && r.a) || ''), v: String((r && r.v) || ''), k: rk(r), d: String((r && r.d) || ''), s: !!(r && r.s) }; });
   if (!rows.length) { return null; }
   return { unit: (x.unit === 'seconds' || x.unit === 'hours') ? x.unit : 'minutes', basis: (x.basis === 'start') ? 'start' : 'gap', rows: rows };
 }
@@ -527,6 +528,22 @@ function stepTimes(w) {
   }
   return out;
 }
+/* Skipped steps are left out of the plan. Skipping a Timed step also drops the reminders inside it (the ones between the step before it and its own time) and moves every later step earlier by the length of the skipped step. Skipping a Check or a Reminder removes only that one. eff = the time of each row in the plan (the original time less what was skipped before it); drop = the row is skipped. */
+function stepPlan(w) {
+  var abs = stepTimes(w), eff = [], drop = [], order = [], pend = [], shift = 0, prev = 0, i, j, r, kd;
+  for (i = 0; i < w.rows.length; i++) { eff.push(abs[i]); drop.push(false); if (!stepBlankRow(w.rows[i]) && abs[i] !== null) { order.push(i); } }
+  if (w.basis === 'start') { order.sort(function (x, y) { return (abs[x] - abs[y]) || (x - y); }); }
+  for (j = 0; j < order.length; j++) {
+    i = order[j]; r = w.rows[i]; kd = rk(r);
+    if (kd === 'rem') { if (r.s) { drop[i] = true; } else { eff[i] = abs[i] - shift; pend.push(i); } continue; }
+    if (r.s) {
+      drop[i] = true;
+      if (kd === 'timed') { pend.forEach(function (p) { drop[p] = true; }); shift += Math.max(0, abs[i] - prev); }
+    } else { eff[i] = abs[i] - shift; }
+    pend = []; prev = abs[i];
+  }
+  return { eff: eff, drop: drop };
+}
 function parseSteps(t) {
   var w = t.steps, rows, out = [], i, ms, run = 0, gaps, startAct = '', keep, dropped, cut, tv, prev, gap = Infinity, note = [], r, tk, nt;
   var MS = MIN_SEC * 1000;
@@ -541,6 +558,8 @@ function parseSteps(t) {
     if (ms === null) { return 'Step ' + (i + 1) + ': "' + tk + '" is not a ' + (gaps ? 'wait' : 'time') + '. Use h:mm (for example 1:30) or a number.'; }
     if (gaps) { run += ms; out.push({ ms: run, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
   }
+  var pl = stepPlan({ unit: w.unit, basis: w.basis, rows: rows }); out = out.filter(function (e) { return !pl.drop[e.k]; }).map(function (e) { return { ms: pl.eff[e.k], act: e.act, k: e.k, kd: e.kd }; });
+  if (!out.length) { return 'Every step is skipped. Untick Skip on at least one step.'; }
   if (!gaps) { out.sort(function (a, b) { return (a.ms - b.ms) || (a.k - b.k); }); }
   if (out[0].ms === 0 && out[0].kd === 'timed') { startAct = out.shift().act; }
   if (!out.length) { return 'Add at least one step after the starting step. A first 0 is the starting step and does not ring.'; }
@@ -556,15 +575,16 @@ function parseSteps(t) {
   return { list: out.map(function (e) { return { ms: e.ms, act: e.act, kd: e.kd, k: e.k }; }), gap: gap, note: note.join(' '), startAct: startAct };
 }
 function updateStepSummary(t) {
-  var w = t.steps, n = w ? w.rows.length : 0, names = [], i;
+  var w = t.steps, n = w ? w.rows.length : 0, names = [], i, sk = 0;
   t.q('.stb').textContent = n ? 'Edit steps (' + n + ')' : 'Add steps...';
   if (!n) { t.q('.stsum').textContent = ''; return; }
+  for (i = 0; i < n; i++) { if (w.rows[i].s) { sk++; } }
   for (i = 0; i < n && i < 4; i++) { names.push(w.rows[i].a || '(no name)'); }
-  t.q('.stsum').textContent = names.join(', ') + (n > 4 ? ', ...' : '') + ' - ' + (w.basis === 'gap' ? 'wait after previous, ' : 'from start, ') + w.unit;
+  t.q('.stsum').textContent = names.join(', ') + (n > 4 ? ', ...' : '') + (sk ? ' (' + sk + ' skipped)' : '') + ' - ' + (w.basis === 'gap' ? 'wait after previous, ' : 'from start, ') + w.unit;
 }
 function syncStepTotal(t) {
-  var w = t.steps, abs, last = 0, i, u, v;
-  if (w) { abs = stepTimes(w); for (i = 0; i < abs.length; i++) { if (abs[i] !== null && abs[i] > last) { last = abs[i]; } } }
+  var w = t.steps, abs, pl, last = 0, i, u, v;
+  if (w) { pl = stepPlan(w); abs = pl.eff; for (i = 0; i < abs.length; i++) { if (!pl.drop[i] && abs[i] !== null && abs[i] > last) { last = abs[i]; } } }
   if (!last) { t.q('.tot').value = ''; t.q('.totu').value = ''; return; }
   u = (last % 3600000 === 0) ? 'hours' : ((last % 60000 === 0) ? 'minutes' : 'seconds');
   v = last / (UNIT[u] * 1000);
@@ -601,7 +621,7 @@ function stepProgress() {
     rf = stepRefs[i];
     if (!rf) { continue; }
     c = cidx[i]; st = '';
-    if (ok && c >= 0) { if (c === cur) { st = 'scur'; } else if (pos[c] === undefined || pos[c] < t.n) { st = 'sdone'; } }
+    if (c >= 0 && stepW.rows[i].s) { st = 'sskip'; } else if (ok && c >= 0) { if (c === cur) { st = 'scur'; } else if (pos[c] === undefined || pos[c] < t.n) { st = (t.skipped && t.skipped[c]) ? 'sskip' : 'sdone'; } }
     rf.tr.className = st; rf.sk.hidden = !(ok && c >= 0 && c === cur && curKd === 'timed' && !t.gate && (t.phase === 'running' || t.phase === 'paused'));
   }
   if (ok && !sbBox.hidden && cur !== stepCurShown) {
@@ -625,21 +645,24 @@ function stepNextText(t) {
   return 'Not started yet. Press Start.';
 }
 function stepClockRefresh() {
-  var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
+  var t = stepT, live, same, abs, plan, c, lock, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
   if (!t || !stepW) { return; }
   live = (t.phase === 'running' || t.phase === 'paused') && !!t.sched && !!t.runKey;
   same = live && stepKey(stepW) === t.runKey;
   now = Date.now(); ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now;
-  abs = stepTimes(stepW);
+  plan = stepPlan(stepW); abs = plan.eff;
   p = t.pauses || []; for (k = 0; k < p.length; k++) { done += p[k].len; }
   orig = t.start - done;
-  for (i = 0; i < stepW.rows.length; i++) { if (abs[i] !== null && !stepBlankRow(stepW.rows[i]) && rk(stepW.rows[i]) === 'timed' && abs[i] > last) { last = abs[i]; lastIdx = i; } }
+  for (i = 0; i < stepW.rows.length; i++) { if (abs[i] !== null && !stepBlankRow(stepW.rows[i]) && !plan.drop[i] && rk(stepW.rows[i]) === 'timed' && abs[i] > last) { last = abs[i]; lastIdx = i; } }
   for (i = 0; i < stepW.rows.length; i++) { cidx.push(stepBlankRow(stepW.rows[i]) ? -1 : cc++); }
   if (same) { for (k = 0; k < t.sched.length; k++) { pos[t.sched[k].k] = k; } }
   for (i = 0; i < stepW.rows.length; i++) {
     rf = stepRefs[i];
     if (!rf) { continue; }
     a = abs[i]; kd = rk(stepW.rows[i]); rf.tb.hidden = true; rf.dm.hidden = true;
+    c = cidx[i]; lock = (c < 0) || (same && ((pos[c] !== undefined && pos[c] < t.n) || !!(t.skipped && t.skipped[c])));
+    rf.sc.disabled = lock; rf.sc.checked = (c >= 0) && (!!stepW.rows[i].s || (same && !!(t.skipped && t.skipped[c])));
+    if (plan.drop[i]) { rf.at.textContent = 'skipped'; rf.at.title = ''; rf.ck.textContent = same ? 'skipped' : ''; rf.ck.className = 'sc done'; continue; }
     if (!same || a === null || stepBlankRow(stepW.rows[i])) {
       rf.ck.textContent = ''; rf.ck.className = 'sc';
       if (rf.plan !== undefined) { rf.at.textContent = rf.plan; }
@@ -669,14 +692,14 @@ function stepClockRefresh() {
   sbStop.disabled = !(t.phase === 'running' || t.phase === 'paused');
   sbStop.title = (t.phase === 'running' || t.phase === 'paused') ? 'Stop this timer. A warning asks first. Shift+click stops without asking.' : 'This timer is not running.';
   sbLive.hidden = !live;
-  if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start.') : 'Edits apply the next time you press Start.'; }
+  if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start, except the Skip boxes, which apply at once.') : 'Edits apply the next time you press Start.'; }
   sbDismiss.hidden = !(t.gate || t.ring || t.ack); sbDismiss.disabled = !(t.ring || t.ack);
   sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepInfoButtons(t);
   stepProgress();
 }
 function stepRefresh() {
-  var abs = stepTimes(stepW), i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1, kd;
+  var pl = stepPlan(stepW), abs = pl.eff, i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1, kd, skN = 0;
   for (i = 0; i < stepW.rows.length; i++) {
     r = stepW.rows[i]; rf = stepRefs[i];
     if (!rf) { continue; }
@@ -684,13 +707,14 @@ function stepRefresh() {
     n++;
     if (abs[i] === null) { rf.at.textContent = String(r.v).replace(/\s+/g, '') === '' ? 'needs a time' : '?'; rf.at.className = 'sr bad'; bad++; continue; }
     rf.at.className = 'sr';
+    if (pl.drop[i]) { rf.at.textContent = 'skipped'; skN++; continue; }
     kd = rk(r);
     if (kd === 'check') { rf.at.textContent = 'Check at ' + fmt(abs[i]); }
     else if (kd === 'rem') { rf.at.textContent = 'Reminder at ' + fmt(abs[i]); }
     else if (abs[i] === 0) { rf.at.textContent = 'Start (no alarm)'; } else { rf.at.textContent = fmt(abs[i]); alarms++; if (abs[i] > last) { last = abs[i]; lastIdx = i; } }
   }
   if (lastIdx >= 0 && stepRefs[lastIdx]) { stepRefs[lastIdx].at.textContent += ' - cooking finished'; }
-  sbNote.textContent = bad ? 'Fix the rows marked in red.' : (n ? (n + (n === 1 ? ' step' : ' steps') + ', ' + alarms + (alarms === 1 ? ' alarm' : ' alarms') + (alarms ? ', cooking finished at ' + fmt(last) : '') + '.') : 'Type each step and its time. Use 0 for the starting step.');
+  sbNote.textContent = bad ? 'Fix the rows marked in red.' : (n ? (n + (n === 1 ? ' step' : ' steps') + (skN ? ', ' + skN + ' skipped' : '') + ', ' + alarms + (alarms === 1 ? ' alarm' : ' alarms') + (alarms ? ', cooking finished at ' + fmt(last) : '') + '.') : 'Type each step and its time. Use 0 for the starting step.');
   for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepRefs[i].plan = stepRefs[i].at.textContent; } }
   stepClockRefresh();
 }
@@ -698,6 +722,54 @@ function stepRefresh() {
 function stepGrow(a) { a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
 function stepGrowAll() { var i; if (sbBox.hidden) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
 window.addEventListener('resize', stepGrowAll);
+/* The Skip box of a step. Before the timer runs it only changes the table. While the timer runs or is paused it changes the plan at once: a coming step is taken out of (or put back into) the schedule; the step in progress, or a Check that is waiting, asks first and then skips like the Skip and Tick buttons. Steps that are already behind the timer cannot be changed. */
+function stepNonBlankIndex(i) {
+  var k = 0, j;
+  if (stepBlankRow(stepW.rows[i])) { return -1; }
+  for (j = 0; j < i; j++) { if (!stepBlankRow(stepW.rows[j])) { k++; } }
+  return k;
+}
+function stepRebuildLive(t) {
+  var ps = parseSteps(t), done = {}, old = t.sched, nl, i, m = 0, g, behind = 'That step is already behind the timer, so it cannot be changed.';
+  if (typeof ps === 'string') { return ps; }
+  for (i = 0; i < t.n; i++) { done[old[i].k] = true; }
+  nl = ps.list;
+  for (i = 0; i < nl.length; i++) { if (done[nl[i].k]) { if (i !== m) { return behind; } m++; } }
+  if (m !== t.n) { return behind; }
+  t.sched = nl; t.count = nl.length; t.intervalMs = ps.gap; t.endMs = nl[nl.length - 1].ms;
+  if (t.gate) { g = nl[m]; if (g && g.k === t.gate.k) { t.gate = g; } }
+  if (m >= nl.length) { stopRing(t); t.gate = null; t.nextDue = 0; t.phase = 'finished'; t.pausedAt = 0; }
+  else { t.nextDue = t.start + nl[m].ms; }
+  return '';
+}
+function askSkipCheck(t) {
+  var g = t.gate;
+  if (!g) { return; }
+  cfAsk('Skip this check?', 'Skip "' + (g.act || 'this check') + '"? It is treated as done and the timer carries on. This cannot be undone: you would have to restart the timer.',
+    [{ t: 'Keep waiting', c: 'y' }, { t: 'Skip check', c: 'n', f: function () {
+      if (t.gate && t.gate.k === g.k) { if (!t.skipped) { t.skipped = {}; } t.skipped[g.k] = true; tickGate(t); tick(); stepClockRefresh(); }
+    } }]);
+}
+function stepToggleSkip(i, val) {
+  var t = stepT, r, c, live, p = -1, q, cr = null, msgText, sr, old, rf;
+  if (!t || !stepW) { return; }
+  r = stepW.rows[i]; rf = stepRefs[i]; c = stepNonBlankIndex(i);
+  if (c < 0) { rf.sc.checked = false; return; }
+  live = !!t.sched && !!t.runKey && (t.phase === 'running' || t.phase === 'paused') && !!t.steps && !!t.steps.rows[c] && stepKey(stepW) === t.runKey;
+  if (!live) { r.s = val; stepRefresh(); return; }
+  for (q = 0; q < t.sched.length; q++) { if (t.sched[q].k === c) { p = q; break; } }
+  if ((p >= 0 && p < t.n) || (t.skipped && t.skipped[c])) { rf.sc.checked = !!(r.s || (t.skipped && t.skipped[c])); return; }
+  for (q = t.n; q < t.sched.length; q++) { if (t.sched[q].kd !== 'rem') { cr = t.sched[q]; break; } }
+  if (val && p >= 0 && cr && cr.k === c) {
+    if (cr.kd === 'timed' && !t.gate) { rf.sc.checked = false; askSkip(t); return; }
+    if (cr.kd === 'check' && t.gate && t.gate.k === c) { rf.sc.checked = false; askSkipCheck(t); return; }
+  }
+  sr = t.steps.rows[c]; old = !!sr.s;
+  sr.s = val; r.s = val;
+  msgText = stepRebuildLive(t);
+  if (msgText) { sr.s = old; r.s = old; rf.sc.checked = old; cfAsk('Skip', msgText, [{ t: 'OK', c: 'y' }]); return; }
+  updateStepSummary(t); syncStepTotal(t); save(); tick(); stepRefresh();
+}
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
   var a = document.createElement('textarea'), v = document.createElement('input'), at = document.createElement('span'), bu = document.createElement('button'), bd = document.createElement('button'), bx = document.createElement('button');
@@ -707,6 +779,7 @@ function stepRow(i) {
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
   ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
+  var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
   at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { if (a.value.indexOf('\n') >= 0) { a.value = a.value.replace(/\s*[\r\n]+\s*/g, ' '); } stepW.rows[i].a = a.value; stepGrow(a); stepRefresh(); };
@@ -717,9 +790,9 @@ function stepRow(i) {
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
   c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
-  tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
+  tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
-  stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm };
+  stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, sc: sc };
 }
 function stepRender() {
   var i;
@@ -1272,7 +1345,7 @@ function stepAddEnd(rec) {
     if (stepBlankRow(r)) { continue; }
     if (abs[i] === null) { cfAsk('Import recipe', 'Fix the rows marked in red first, then import again.', [{ t: 'OK', c: 'y' }]); return; }
     if (abs[i] > last) { last = abs[i]; }
-    nr.push({ a: r.a, v: rnum(abs[i] / 60000), k: rk(r), d: r.d || '' });
+    nr.push({ a: r.a, v: rnum(abs[i] / 60000), k: rk(r), d: r.d || '', s: !!r.s });
   }
   rec.w.rows.forEach(function (x) { nr.push({ a: x.a, v: rnum(Number(x.v) + last / 60000), k: x.k, d: x.d }); });
   stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = nr;
