@@ -90,7 +90,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT14</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT15</small></h1>
 
 
 
@@ -207,7 +207,7 @@ td.nx { white-space:pre-line; }
 </ul>
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
-<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" hidden>Pause</button><button type="button" id="sbDismiss" title="Silence the sound only. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
+<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" hidden>Pause</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
@@ -644,7 +644,7 @@ function stepClockRefresh() {
     rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : (off < 0 ? ('Planned ' + fmt(a) + ', minus ' + fmt(-off) + ' skipped') : '');
     if (kd === 'check') {
       isG = !!t.gate && t.gate.k === cidx[i];
-      rf.tb.hidden = !isG; rf.dm.hidden = !isG; rf.dm.disabled = !t.ring;
+      rf.tb.hidden = !isG; rf.dm.hidden = !isG; rf.dm.disabled = !(t.ring || t.ack);
       if (isG) { rf.ck.textContent = 'waiting for you'; rf.ck.className = 'sc'; continue; }
     }
     if (t.skipped && t.skipped[cidx[i]]) { rf.ck.textContent = 'skipped'; rf.ck.className = 'sc done'; continue; }
@@ -661,7 +661,7 @@ function stepClockRefresh() {
   sbStop.title = (t.phase === 'running' || t.phase === 'paused') ? 'Stop this timer. A warning asks first. Shift+click stops without asking.' : 'This timer is not running.';
   sbLive.hidden = !live;
   if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start.') : 'Edits apply the next time you press Start.'; }
-  sbDismiss.hidden = !(t.gate || t.ring); sbDismiss.disabled = !t.ring;
+  sbDismiss.hidden = !(t.gate || t.ring || t.ack); sbDismiss.disabled = !(t.ring || t.ack);
   sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepProgress();
 }
@@ -697,7 +697,7 @@ function stepRow(i) {
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
   ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
-  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound only. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
+  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { if (a.value.indexOf('\n') >= 0) { a.value = a.value.replace(/\s*[\r\n]+\s*/g, ' '); } stepW.rows[i].a = a.value; stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
@@ -1008,8 +1008,8 @@ function gateStart(t, e) {
     try { new Notification(label(t) + ' - ' + e.act, { body: 'Waiting for you', tag: 'ia' + t.i, requireInteraction: true }); } catch (e5) {}
   }
 }
-/* Dismiss: silence the sound that is playing, and nothing else. The timer keeps waiting, a big alert stays open, and the once-a-minute repeat of a waiting Check carries on. */
-function dismissSound(t) { var a = t.ack; stopRing(t); t.ack = a; }
+/* Dismiss: silence the sound that is playing and close the big alert. The timer keeps waiting, and the once-a-minute repeat of a waiting Check carries on (it makes a sound but does not open the alert again). */
+function dismissSound(t) { stopRing(t); }
 function tickGate(t) {
   var d;
   if (!t.gate || t.phase !== 'paused') { return; }
@@ -1165,7 +1165,7 @@ function draw(t, now) {
   var st = t.gate ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
   var live = (t.phase === 'running' || t.phase === 'finished' || pz);
   var s = t.q('.stt'), p;
-  s.textContent = st; t.q('.pz').textContent = t.gate ? 'Tick' : (pz ? 'Resume' : 'Pause'); t.q('.pz').classList.toggle('tick', !!t.gate); t.q('.dm').hidden = !t.gate; t.q('.dm').disabled = !t.ring; t.q('.pz').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || pz); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
+  s.textContent = st; t.q('.pz').textContent = t.gate ? 'Tick' : (pz ? 'Resume' : 'Pause'); t.q('.pz').classList.toggle('tick', !!t.gate); t.q('.dm').hidden = !t.gate; t.q('.dm').disabled = !(t.ring || t.ack); t.q('.pz').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || pz); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
   s.className = 'stt s-' + st; s.parentNode.classList.toggle('sty', st === 'Ringing');
   t.tr.className = t.ring ? 'ring' : '';
   paintRow(t);
@@ -1212,7 +1212,7 @@ function openPop(auto) {
       r.className = 'r'; tx.className = 't'; n.className = 'n'; i.className = 'i';
       b.type = 'button'; b.textContent = 'Dismiss';
       b.onclick = function () { if (t.gate) { tickGate(t); } else { stopRing(t); } tick(); };
-      b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound only; the timer keeps waiting for you to tick'; b2.style.display = 'none'; b2.onclick = function () { dismissSound(t); tick(); };
+      b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.style.display = 'none'; b2.onclick = function () { dismissSound(t); tick(); };
       tx.appendChild(n); tx.appendChild(i); r.appendChild(tx); r.appendChild(b); r.appendChild(b2);
       box.appendChild(r);
       pipRows.push({ r: r, n: n, i: i, b: b, b2: b2 });
@@ -1256,7 +1256,7 @@ function updatePop(now) {
     o.i.textContent = t.gate ? ('Waiting for you - ' + fmt(now - t.pausedAt) + ' so far') : t.ack ? (t.alarmText + (t.phase === 'finished' ? ' - finished' : '')) :
       ((t.phase === 'paused' ? 'Paused - next alarm in ' : 'Next alarm in ') + fmt(t.nextDue - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now)) + nextAct(t).replace('\n', ' - ') + (t.count ? ('   |   left ' + fmt(t.start + endMsOf(t) - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now))) : ''));
     o.r.className = (t.ack || t.gate) ? 'r a' : 'r';
-    o.b.style.display = (t.ack || t.gate) ? '' : 'none'; o.b.textContent = t.gate ? 'Tick' : 'Dismiss'; o.b2.style.display = t.gate ? '' : 'none'; o.b2.disabled = !t.ring;
+    o.b.style.display = (t.ack || t.gate) ? '' : 'none'; o.b.textContent = t.gate ? 'Tick' : 'Dismiss'; o.b2.style.display = t.gate ? '' : 'none'; o.b2.disabled = !(t.ring || t.ack);
   });
   d = pip.document.getElementById('e');
   if (d) { d.style.display = any ? 'none' : 'block'; }
@@ -1280,7 +1280,7 @@ function showAlerts() {
     tx.appendChild(nm);
     if (t.action) { ac = document.createElement('div'); ac.className = 'ac'; ac.textContent = t.action; tx.appendChild(ac); }
     tx.appendChild(dt); row.appendChild(tx); row.appendChild(b);
-    if (t.gate) { b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound only; the timer keeps waiting for you to tick'; b2.onclick = function () { dismissSound(t); tick(); }; b2.disabled = !t.ring; row.appendChild(b2); }
+    if (t.gate) { b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.onclick = function () { dismissSound(t); tick(); }; row.appendChild(b2); }
     list.appendChild(row);
   });
   box.hidden = (act.length === 0);
@@ -1706,7 +1706,7 @@ function addRow(i) {
     '<label class="file">Stop after <input type="number" class="num cut" min="0" step="1" value="15"> s (0 = whole file)</label>' +
     '<input type="file" class="fin" hidden></div>' +
     '<div class="webbox" hidden><select class="web"></select> <input type="text" class="url" placeholder="https://.../sound.mp3" hidden><div class="wmsg file"></div><label class="file">Stop after <input type="number" class="num wcut" min="0" step="1" value="15"> s (0 = whole sound)</label></div></td>' +
-    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="dm" title="Silence the sound only; the timer keeps waiting for you to tick" hidden>Dismiss</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
+    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="dm" title="Silence the sound and close the big alert; the timer keeps waiting for you to tick" hidden>Dismiss</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
     '<td><span class="stt s-Ready">Ready</span><div class="msg"></div></td>' +
     '<td><progress class="pg" max="1" value="0"></progress> <span class="pc"></span></td>' +
     '<td class="nx"></td><td class="lf"></td><td class="rg"></td>';
