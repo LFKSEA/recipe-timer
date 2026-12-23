@@ -74,7 +74,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
-.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
+.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; margin-left:6px; } .skb[hidden] { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
@@ -90,7 +90,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT6</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT7</small></h1>
 
 
 
@@ -579,20 +579,20 @@ function pauseShift(t, a, now) {
 /* Progress shading: a step is finished once its alarm has rung or its Check has been ticked; the current step is the next Timed or Check step still to come (reminders are never "current"). Only while the table is the one the timer is running. */
 var stepCurShown = -2;
 function stepProgress() {
-  var t = stepT, i, rf, ok, cidx = [], cc = 0, cur = -1, pos = {}, p, c, st;
+  var t = stepT, i, rf, ok, cidx = [], cc = 0, cur = -1, pos = {}, p, c, st, curKd = '';
   if (!t || !stepW) { return; }
   ok = !!t.sched && !!t.runKey && (t.phase === 'running' || t.phase === 'paused' || t.phase === 'finished') && stepKey(stepW) === t.runKey;
   for (i = 0; i < stepW.rows.length; i++) { cidx.push(stepBlankRow(stepW.rows[i]) ? -1 : cc++); }
   if (ok) {
     for (p = 0; p < t.sched.length; p++) { pos[t.sched[p].k] = p; }
-    for (p = t.n; p < t.sched.length; p++) { if (t.sched[p].kd !== 'rem') { cur = t.sched[p].k; break; } }
+    for (p = t.n; p < t.sched.length; p++) { if (t.sched[p].kd !== 'rem') { cur = t.sched[p].k; curKd = t.sched[p].kd; break; } }
   } else { stepCurShown = -2; }
   for (i = 0; i < stepW.rows.length; i++) {
     rf = stepRefs[i];
     if (!rf) { continue; }
     c = cidx[i]; st = '';
     if (ok && c >= 0) { if (c === cur) { st = 'scur'; } else if (pos[c] === undefined || pos[c] < t.n) { st = 'sdone'; } }
-    rf.tr.className = st;
+    rf.tr.className = st; rf.sk.hidden = !(ok && c >= 0 && c === cur && curKd === 'timed' && !t.gate && (t.phase === 'running' || t.phase === 'paused'));
   }
   if (ok && !sbBox.hidden && cur !== stepCurShown) {
     stepCurShown = cur;
@@ -623,12 +623,13 @@ function stepClockRefresh() {
     off = pauseShift(t, a, now);
     if (a === 0 && kd === 'timed') { rf.ck.textContent = 'Started'; rf.ck.className = 'sc done'; rf.at.title = ''; continue; }
     rf.at.textContent = (kd === 'check' ? 'Check at ' : (kd === 'rem' ? 'Reminder at ' : '')) + fmt(a + off) + (i === lastIdx ? ' - cooking finished' : '');
-    rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : '';
+    rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : (off < 0 ? ('Planned ' + fmt(a) + ', minus ' + fmt(-off) + ' skipped') : '');
     if (kd === 'check') {
       isG = !!t.gate && t.gate.k === cidx[i];
       rf.tb.hidden = !isG;
       if (isG) { rf.ck.textContent = 'waiting for you'; rf.ck.className = 'sc'; continue; }
     }
+    if (t.skipped && t.skipped[cidx[i]]) { rf.ck.textContent = 'skipped'; rf.ck.className = 'sc done'; continue; }
     if (t.start + a <= ref) { rf.ck.textContent = 'done'; rf.ck.className = 'sc done'; }
     else { rf.ck.textContent = clockText(orig + a + off); rf.ck.className = 'sc'; }
   }
@@ -672,7 +673,7 @@ function stepRow(i) {
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
   ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
-  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; ckc.appendChild(tb);
+  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; ckc.appendChild(tb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; ckc.appendChild(sk);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { if (a.value.indexOf('\n') >= 0) { a.value = a.value.replace(/\s*[\r\n]+\s*/g, ' '); } stepW.rows[i].a = a.value; stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
@@ -684,7 +685,7 @@ function stepRow(i) {
   c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
-  stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr };
+  stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk };
 }
 function stepRender() {
   var i;
@@ -830,7 +831,7 @@ function start(t) {
   t.sched = sch ? sch.list : null; t.cur = sch ? sch.startAct : ''; t.runKey = (sch && t.steps) ? stepKey(t.steps) : '';
   t.endMs = sch ? sch.list[sch.list.length - 1].ms : (cnt > 0 ? cnt * ims : 0);
   t.start = Date.now();
-  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null;
+  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null; t.skipped = {};
   t.nextDue = t.start + (t.sched ? t.sched[0].ms : ims);
   t.phase = 'running'; t.pausedAt = 0;
   if (sch && sch.note) { msg(t, sch.note); }
@@ -946,6 +947,36 @@ function tickGate(t) {
   t.n++;
   if (t.count > 0 && t.n >= t.count) { t.nextDue = 0; t.phase = 'finished'; }
   else { t.nextDue = t.start + t.sched[t.n].ms; }
+}
+/* Skip a Timed step: the clock jumps to the end of the current Timed step, the step (and any reminders inside it) is dropped, and every later step moves earlier by the time that was left. */
+function skipTarget(t) {
+  var p, e = null, ref, rem;
+  if (!t.sched || t.gate || (t.phase !== 'running' && t.phase !== 'paused')) { return null; }
+  for (p = t.n; p < t.sched.length; p++) { if (t.sched[p].kd !== 'rem') { e = t.sched[p]; break; } }
+  if (!e || e.kd !== 'timed') { return null; }
+  ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : Date.now();
+  rem = t.start + e.ms - ref;
+  if (rem <= 0) { return null; }
+  return { e: e, p: p, rem: rem, ref: ref };
+}
+function skipStep(t) {
+  var s = skipTarget(t), i;
+  if (!s) { return false; }
+  stopRing(t);
+  if (!t.pauses) { t.pauses = []; }
+  if (!t.skipped) { t.skipped = {}; }
+  t.pauses.push({ at: s.ref - t.start, len: -s.rem });
+  for (i = t.n; i <= s.p; i++) { t.skipped[t.sched[i].k] = true; }
+  t.start -= s.rem; t.cur = ''; t.n = s.p + 1;
+  if (t.count > 0 && t.n >= t.count) { t.nextDue = 0; t.phase = 'finished'; t.pausedAt = 0; }
+  else { t.nextDue = t.start + t.sched[t.n].ms; }
+  return true;
+}
+function askSkip(t) {
+  var s = skipTarget(t);
+  if (!s) { return; }
+  cfAsk('Skip this step?', 'Skip "' + (s.e.act || 'this step') + '"? About ' + fmt(s.rem) + ' is left on it. The step is dropped and every later step moves ' + fmt(s.rem) + ' earlier. This cannot be undone: you would have to restart the timer.',
+    [{ t: 'Keep the step', c: 'y' }, { t: 'Skip step', c: 'n', f: function () { if (skipStep(t)) { tick(); stepClockRefresh(); } } }]);
 }
 function rnum(x) { return String(Math.round(x * 1000) / 1000); }
 function recipeToSteps(obj) {
