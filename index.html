@@ -83,11 +83,11 @@ td.nx { white-space:pre-line; }
 .itxt li { margin:3px 0; }
 .ib button { font-size:15px; padding:6px 16px; }
 .albbox { margin-bottom:4px; } .albbox select { max-width:230px; margin-top:2px; }
-#mfBar { margin-top:6px; } #mfBar [hidden], .albbox[hidden] { display:none !important; } #mfBar input[type=text] { font-size:12px; }
+#rfBar { margin-top:6px; } #rfBar [hidden] { display:none !important; } #rfBar select { max-width:420px; } #mfBar { margin-top:6px; } #mfBar [hidden], .albbox[hidden] { display:none !important; } #mfBar input[type=text] { font-size:12px; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT2</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT4</small></h1>
 
 
 
@@ -120,6 +120,15 @@ td.nx { white-space:pre-line; }
   <button type="button" id="mfRe" hidden>Reconnect</button>
   <span id="mfName" class="file">No folder chosen</span>
   <span id="mfNote" class="file"></span>
+</div>
+<div class="bar" id="rfBar">
+  <b>Recipes folder</b>
+  <button type="button" id="rfPick">Choose recipes folder...</button>
+  <button type="button" id="rfRe" hidden>Reconnect</button>
+  <select id="rfSel" hidden title="Pick a recipe to load it into the next empty timer row"></select>
+  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button>
+  <span id="rfName" class="file">No folder chosen</span>
+  <span id="rfNote" class="file"></span>
 </div>
 <div id="infoBox" hidden><div class="ib"><h2>How to use Recipe Timer</h2><div class="itxt">
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
@@ -681,8 +690,30 @@ function closeSteps() {
   updateStepSummary(stepT); syncStepTotal(stepT); save();
   sbBox.hidden = true; stepT = null; stepW = null;
 }
+/* Changing "Times are" converts the numbers already in the table, so every step keeps its place: from "counted from the start" to "the wait after the previous step" each time becomes the gap since the step before, and back again each wait is added up. Rows are put in time order when switching to waits. */
+function stepSwitchBasis(nb) {
+  var ob = stepW.basis, abs, items, bad = 0, prev = 0, k = UNIT[stepW.unit] * 1000;
+  if (nb === ob) { return; }
+  abs = stepTimes(stepW);
+  items = stepW.rows.map(function (r, j) { return { r: r, a: abs[j], j: j, has: String(r.v).replace(/\s+/g, '') !== '' }; });
+  items.forEach(function (it) { if (it.has && it.a === null) { bad++; } });
+  if (bad) {
+    sbBasis.value = ob;
+    cfAsk('Change how times are counted', 'Fix the rows marked in red first (a time must be a number or h:mm). Then change this setting and the times are converted so every step keeps its place.', [{ t: 'OK', c: 'y' }]);
+    return;
+  }
+  if (nb === 'gap') {
+    items.sort(function (p, q) { if (p.has !== q.has) { return p.has ? -1 : 1; } return p.has ? ((p.a - q.a) || (p.j - q.j)) : (p.j - q.j); });
+    items.forEach(function (it) { if (it.has) { it.r.v = rnum((it.a - prev) / k); prev = it.a; } });
+  } else {
+    items.forEach(function (it) { if (it.has) { it.r.v = rnum(it.a / k); } });
+  }
+  stepW.rows = items.map(function (it) { return it.r; });
+  stepW.basis = nb;
+  stepRender();
+}
 sbUnit.onchange = function () { if (stepW) { stepW.unit = sbUnit.value; stepRefresh(); } };
-sbBasis.onchange = function () { if (stepW) { stepW.basis = sbBasis.value; stepRender(); } };
+sbBasis.onchange = function () { if (stepW) { stepSwitchBasis(sbBasis.value); } };
 document.getElementById('sbAdd').onclick = function () { if (stepW) { stepAdd(true); } };
 document.getElementById('sbClear').onclick = function () { if (stepW) { stepW.rows = [stepBlank(), stepBlank(), stepBlank()]; stepRender(); } };
 sbPause.onclick = function () { if (stepT && (stepT.phase === 'running' || stepT.phase === 'paused')) { pauseResume(stepT); tick(); stepClockRefresh(); } };
@@ -1410,6 +1441,86 @@ mfPick.onclick = async function () {
 mfRe.onclick = function () { connectRoot(true); };
 if (!CAN_DIR) { mfPick.hidden = true; setNote('To use your music as a ring sound, press How to Use and follow the steps under Picking a song from your music.'); }
 updateMf();
+/* ---------- recipes folder ---------- */
+/* Choose your recipes folder once (for example OneDrive > RecipeJSONs). The page remembers it, lists the .json files in a drop-down, and loads the one you pick into the next empty timer row. The browser may ask again for permission to read the folder at the start of each session: press Reconnect. */
+var rfRoot = null, rfList = [], rfReady = false, rfBusy = false;
+var rfPick = document.getElementById('rfPick'), rfRe = document.getElementById('rfRe'), rfSel = document.getElementById('rfSel'), rfRefresh = document.getElementById('rfRefresh');
+var rfName = document.getElementById('rfName'), rfNote = document.getElementById('rfNote');
+function rfSetNote(s) { rfNote.textContent = s; }
+function rfFill() {
+  var o, i;
+  while (rfSel.firstChild) { rfSel.removeChild(rfSel.firstChild); }
+  o = document.createElement('option'); o.value = '';
+  o.textContent = rfBusy ? 'Reading recipes...' : (rfReady ? (rfList.length ? 'Recipe... (' + rfList.length + ' found)' : 'No .json files in this folder') : 'Recipe...');
+  rfSel.appendChild(o);
+  for (i = 0; i < rfList.length; i++) { o = document.createElement('option'); o.value = String(i); o.textContent = rfList[i].label; rfSel.appendChild(o); }
+}
+function rfUpdate() {
+  rfName.textContent = rfRoot ? 'Folder: ' + rfRoot.name : 'No folder chosen';
+  rfRe.hidden = !(rfRoot && !rfReady && !rfBusy);
+  rfSel.hidden = !(rfRoot && (rfReady || rfBusy));
+  rfRefresh.hidden = !(rfRoot && rfReady);
+}
+function rfPutRoot(h) {
+  if (!db) { return; }
+  try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'recipeRoot'); } catch (e) {}
+}
+async function rfScan() {
+  var out = [], e, txt, ob, ttl, bad, base;
+  rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
+  try {
+    for await (e of rfRoot.values()) {
+      if (e.kind !== 'file' || !/\.json$/i.test(e.name)) { continue; }
+      ttl = ''; bad = false;
+      try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); } catch (x) { bad = true; }
+      base = e.name.replace(/\.json$/i, '');
+      out.push({ name: e.name, h: e, label: base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')) });
+    }
+    out.sort(function (a, b) { return natCmp(a.name, b.name); });
+    rfList = out; rfReady = true;
+  } catch (x) { rfReady = false; rfSetNote('The recipes folder could not be read. Press Reconnect, or choose the folder again.'); }
+  rfBusy = false; rfFill(); rfUpdate();
+}
+async function rfConnect(ask) {
+  var p;
+  try { p = ask ? await rfRoot.requestPermission({ mode: 'read' }) : await rfRoot.queryPermission({ mode: 'read' }); } catch (e) { p = 'denied'; }
+  if (p === 'granted') { await rfScan(); }
+  else { rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.'); rfFill(); rfUpdate(); }
+}
+function rfLoad() {
+  if (!CAN_DIR || !db) { rfUpdate(); return; }
+  try {
+    db.transaction('f').objectStore('f').get('recipeRoot').onsuccess = function (ev) {
+      if (ev.target.result) { rfRoot = ev.target.result; rfFill(); rfUpdate(); rfConnect(false); } else { rfUpdate(); }
+    };
+  } catch (e) { rfUpdate(); }
+}
+rfPick.onclick = async function () {
+  var h, po = { mode: 'read' };
+  if (rfRoot) { po.startIn = rfRoot; } else { po.id = 'recipeRoot'; po.startIn = 'documents'; }
+  try { h = await window.showDirectoryPicker(po); }
+  catch (e) { if (!e || e.name !== 'AbortError') { rfSetNote('That folder could not be opened.'); } return; }
+  rfRoot = h; rfPutRoot(h); await rfScan();
+};
+rfRe.onclick = function () { rfConnect(true); };
+rfRefresh.onclick = function () { if (rfRoot) { rfConnect(true); } };
+rfSel.onchange = async function () {
+  var i = rfSel.value, it, txt, rec, free;
+  rfSel.value = '';
+  if (i === '') { return; }
+  it = rfList[parseInt(i, 10)];
+  if (!it) { return; }
+  try { txt = await readTextFile(await it.h.getFile()); }
+  catch (e) { importInfo('Recipes folder', it.name + ': the file could not be read. Press Refresh list, or Reconnect.'); return; }
+  rec = parseRecipeText(txt);
+  if (typeof rec === 'string') { importInfo('Recipes folder', it.name + ': ' + rec); return; }
+  free = timers.filter(isEmptyTimer);
+  if (!free.length) { importInfo('Recipes folder', 'No empty timer row is left, so ' + it.name + ' was not loaded. Reset a timer row first.'); return; }
+  applyRecipe(free[0], rec);
+  rfSetNote(it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps).');
+};
+if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
+rfUpdate();
 
 /* ---------- screen wake lock ---------- */
 function wake() {
@@ -1583,7 +1694,7 @@ chkSpeak.onchange = saveSpeech;
 rateEl.onchange = saveSpeech;
 voiceSel.onchange = function () { voiceSel.setAttribute('data-want', voiceSel.value); saveSpeech(); };
 gapEl.onchange = function () { try { localStorage.setItem('recipeTimer.gap', gapEl.value); } catch (e) {} };
-openDb(function () { loadFiles(); loadRoot(); });
+openDb(function () { loadFiles(); loadRoot(); rfLoad(); });
 loadWebList(); loadToneList();
 tick();
 window.iaReady = true;
