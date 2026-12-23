@@ -90,7 +90,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT15</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT16</small></h1>
 
 
 
@@ -1592,7 +1592,7 @@ function rfFill() {
   var o, i;
   while (rfSel.firstChild) { rfSel.removeChild(rfSel.firstChild); }
   o = document.createElement('option'); o.value = '';
-  o.textContent = rfBusy ? 'Reading recipes...' : (rfReady ? (rfList.length ? 'Recipe... (' + rfList.length + ' found)' : 'No .json files in this folder') : 'Recipe...');
+  o.textContent = rfBusy ? 'Reading recipes...' : (rfReady ? (rfList.length ? 'Recipe... (' + rfList.length + ' found)' : 'No recipe files found') : 'Recipe...');
   rfSel.appendChild(o);
   for (i = 0; i < rfList.length; i++) { o = document.createElement('option'); o.value = String(i); o.textContent = rfList[i].label; rfSel.appendChild(o); }
 }
@@ -1606,19 +1606,34 @@ function rfPutRoot(h) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'recipeRoot'); } catch (e) {}
 }
+/* Lists the recipe files in the chosen folder: names ending .json or .txt (TextEdit often adds .txt), in the folder and one level down in its subfolders. The contents decide whether a file is a recipe. When nothing is found, the note says what the browser can see. */
+async function rfAdd(out, e, pre) {
+  var txt, ob, ttl = '', bad = false, base;
+  if (!/\.(json|txt)$/i.test(e.name)) { return; }
+  try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); } catch (x) { bad = true; }
+  base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
+  out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')) });
+}
 async function rfScan() {
-  var out = [], e, txt, ob, ttl, bad, base;
+  var out = [], seen = [], subs = [], e, i, rtf, msg;
   rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
   try {
     for await (e of rfRoot.values()) {
-      if (e.kind !== 'file' || !/\.json$/i.test(e.name)) { continue; }
-      ttl = ''; bad = false;
-      try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); } catch (x) { bad = true; }
-      base = e.name.replace(/\.json$/i, '');
-      out.push({ name: e.name, h: e, label: base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')) });
+      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.') { subs.push(e); } continue; }
+      seen.push(e.name);
+      await rfAdd(out, e, '');
+    }
+    for (i = 0; i < subs.length && i < 20; i++) {
+      for await (e of subs[i].values()) { if (e.kind === 'file') { await rfAdd(out, e, subs[i].name + '/'); } }
     }
     out.sort(function (a, b) { return natCmp(a.name, b.name); });
     rfList = out; rfReady = true;
+    if (!out.length) {
+      msg = seen.length ? ('The browser sees ' + seen.length + (seen.length === 1 ? ' item' : ' items') + ' in this folder: ' + seen.slice(0, 8).join(', ') + (seen.length > 8 ? ', ...' : '') + '. Only .json and .txt files are listed (subfolders are searched one level down).') : 'The browser sees nothing in this folder. Check that the recipe file is saved inside it and has finished syncing, then press Refresh list.';
+      rtf = seen.filter(function (n) { return /\.rtf$/i.test(n); });
+      if (rtf.length) { msg += ' ' + rtf[0] + ' is rich text, which cannot be read: open it in TextEdit, choose Format > Make Plain Text and save it with a .json ending.'; }
+      rfSetNote(msg);
+    }
   } catch (x) { rfReady = false; rfSetNote('The recipes folder could not be read. Press Reconnect, or choose the folder again.'); }
   rfBusy = false; rfFill(); rfUpdate();
 }
