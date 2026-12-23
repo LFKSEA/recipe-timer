@@ -36,7 +36,7 @@ textarea.lab { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3
 .s-Running { color:#0E3F22; }
 .s-Ringing { color:#c0392b; animation: ia-blink 1s steps(1, end) infinite; }
 .s-Finished { color:#c0392b; }
-.s-Stopped { color:#5E2600; } .s-Paused { color:#7A4B00; }
+.s-Stopped { color:#5E2600; } .s-Paused { color:#7A4B00; } .s-Waiting { color:#9b3d1f; font-weight:700; }
 progress { width:76px; height:14px; vertical-align:middle; }
 .msg { color:#651E17; font-size:12px; }
 .file { font-size:12px; color:#000000; }
@@ -65,13 +65,13 @@ textarea.act { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3
 input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum[hidden] { display:none !important; }
 .stb { margin-top:2px; } .stsum { font-size:12px; color:#000000; max-width:190px; margin-top:4px; }
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
-.sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1000px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+.sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1150px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
 #sbTab { width:100%; } #sbTab input.sa { width:100%; min-width:400px; box-sizing:border-box; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
-.cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; }
+.cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
-.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } .sb button { font-size:15px; padding:6px 14px; }
+.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
@@ -87,7 +87,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT1</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT2</small></h1>
 
 
 
@@ -100,6 +100,7 @@ td.nx { white-space:pre-line; }
   <button type="button" class="go" id="startAll">Start all</button>
   <button type="button" class="stop" id="stopAll">Stop all</button>
   <button type="button" id="silenceAll">Silence all</button>
+  <button type="button" id="importAll" title="Pick one or more recipe files (.json). Each goes into the next empty timer row.">Import recipes...</button><input type="file" id="importFiles" accept=".json,application/json" multiple hidden>
   <span class="rsg"><button type="button" class="rs" id="resetAll">Reset all</button><button type="button" class="rsm" id="resetAllMenu" title="More reset options">&#9662;</button></span>
   <button type="button" id="popOut">Show floating window</button>
   <label>Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8"></label>
@@ -194,9 +195,9 @@ td.nx { white-space:pre-line; }
 </ul>
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
-<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="pz" id="sbPause" hidden>Pause</button></div>
+<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="pz" id="sbPause" hidden>Pause</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label></div>
-<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
+<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
 <div id="ivTip" hidden></div>
@@ -465,13 +466,14 @@ function msg(t, text) { t.q('.msg').textContent = text || ''; }
 var stepT = null, stepW = null, stepRefs = [];
 var sbBox = document.getElementById('stepBox'), sbBody = document.getElementById('sbBody'), sbUnit = document.getElementById('sbUnit'), sbBasis = document.getElementById('sbBasis');
 var sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
-function stepBlank() { return { a: '', v: '' }; }
+function rk(r) { return (r && (r.k === 'check' || r.k === 'rem')) ? r.k : 'timed'; }
+function stepBlank() { return { a: '', v: '', k: 'timed', d: '' }; }
 function stepDefault() { return { unit: 'minutes', basis: 'gap', rows: [stepBlank(), stepBlank(), stepBlank()] }; }
-function stepCopy(w) { return { unit: w.unit, basis: w.basis, rows: w.rows.map(function (r) { return { a: r.a, v: r.v }; }) }; }
+function stepCopy(w) { return { unit: w.unit, basis: w.basis, rows: w.rows.map(function (r) { return { a: r.a, v: r.v, k: rk(r), d: r.d || '' }; }) }; }
 function stepSanitize(x) {
   var rows;
   if (!x || !Array.isArray(x.rows)) { return null; }
-  rows = x.rows.map(function (r) { return { a: String((r && r.a) || ''), v: String((r && r.v) || '') }; });
+  rows = x.rows.map(function (r) { return { a: String((r && r.a) || ''), v: String((r && r.v) || ''), k: rk(r), d: String((r && r.d) || '') }; });
   if (!rows.length) { return null; }
   return { unit: (x.unit === 'seconds' || x.unit === 'hours') ? x.unit : 'minutes', basis: (x.basis === 'start') ? 'start' : 'gap', rows: rows };
 }
@@ -504,7 +506,7 @@ function stepTimes(w) {
   return out;
 }
 function parseSteps(t) {
-  var w = t.steps, rows, out = [], i, ms, run = 0, gaps, startAct = '', keep, dropped, cut, tv, prev, gap = Infinity, note = [], r, tk;
+  var w = t.steps, rows, out = [], i, ms, run = 0, gaps, startAct = '', keep, dropped, cut, tv, prev, gap = Infinity, note = [], r, tk, nt;
   var MS = MIN_SEC * 1000;
   if (!w) { return 'Press Add steps and fill in the steps first.'; }
   rows = stepClean(w);
@@ -515,18 +517,21 @@ function parseSteps(t) {
     if (tk === '') { return 'Step ' + (i + 1) + (r.a ? ' (' + r.a + ')' : '') + ' needs a time. Use 0 for the starting step.'; }
     ms = stepMs(tk, w.unit);
     if (ms === null) { return 'Step ' + (i + 1) + ': "' + tk + '" is not a ' + (gaps ? 'wait' : 'time') + '. Use h:mm (for example 1:30) or a number.'; }
-    if (gaps) { run += ms; out.push({ ms: run, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i }); } else { out.push({ ms: ms, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i }); }
+    if (gaps) { run += ms; out.push({ ms: run, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
   }
   if (!gaps) { out.sort(function (a, b) { return (a.ms - b.ms) || (a.k - b.k); }); }
-  if (out[0].ms === 0) { startAct = out.shift().act; }
+  if (out[0].ms === 0 && out[0].kd === 'timed') { startAct = out.shift().act; }
   if (!out.length) { return 'Add at least one step after the starting step. A first 0 is the starting step and does not ring.'; }
+  prev = 0; nt = 0;
   for (i = 0; i < out.length; i++) {
-    prev = i ? out[i - 1].ms : 0;
-    if (out[i].ms - prev < MS) { return 'Alarms must be at least ' + MIN_SEC + ' seconds apart' + (i === 0 ? ', and the first at least ' + MIN_SEC + ' seconds after Start (a first 0 is the starting step).' : '.'); }
+    if (out[i].kd !== 'timed') { continue; }
+    if (out[i].ms - prev < MS) { return 'Alarms must be at least ' + MIN_SEC + ' seconds apart' + (nt === 0 ? ', and the first at least ' + MIN_SEC + ' seconds after Start (a first 0 is the starting step).' : '.'); }
     if (out[i].ms - prev < gap) { gap = out[i].ms - prev; }
+    prev = out[i].ms; nt++;
   }
+  if (gap === Infinity) { gap = 60000; }
   if (out.length > MAX_ALARMS) { return 'That is more than ' + MAX_ALARMS + ' alarms.'; }
-  return { list: out.map(function (e) { return { ms: e.ms, act: e.act }; }), gap: gap, note: note.join(' '), startAct: startAct };
+  return { list: out.map(function (e) { return { ms: e.ms, act: e.act, kd: e.kd, k: e.k }; }), gap: gap, note: note.join(' '), startAct: startAct };
 }
 function updateStepSummary(t) {
   var w = t.steps, n = w ? w.rows.length : 0, names = [], i;
@@ -544,7 +549,7 @@ function syncStepTotal(t) {
   t.q('.tot').value = String(Math.round(v * 1000) / 1000); t.q('.totu').value = u;
 }
 function stepKey(w) {
-  return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [String(r.a).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
+  return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.a).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
 }
 function clockText(ms) {
   var d = new Date(ms), s = d.toLocaleTimeString();
@@ -560,7 +565,7 @@ function pauseShift(t, a, now) {
 }
 /* Rings at and Clock time columns for a running or paused timer: both include the time spent paused. */
 function stepClockRefresh() {
-  var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k;
+  var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG;
   if (!t || !stepW) { return; }
   live = (t.phase === 'running' || t.phase === 'paused') && !!t.sched && !!t.runKey;
   same = live && stepKey(stepW) === t.runKey;
@@ -568,11 +573,12 @@ function stepClockRefresh() {
   abs = stepTimes(stepW);
   p = t.pauses || []; for (k = 0; k < p.length; k++) { done += p[k].len; }
   orig = t.start - done;
-  for (i = 0; i < stepW.rows.length; i++) { if (abs[i] !== null && !stepBlankRow(stepW.rows[i]) && abs[i] > last) { last = abs[i]; lastIdx = i; } }
+  for (i = 0; i < stepW.rows.length; i++) { if (abs[i] !== null && !stepBlankRow(stepW.rows[i]) && rk(stepW.rows[i]) === 'timed' && abs[i] > last) { last = abs[i]; lastIdx = i; } }
+  for (i = 0; i < stepW.rows.length; i++) { cidx.push(stepBlankRow(stepW.rows[i]) ? -1 : cc++); }
   for (i = 0; i < stepW.rows.length; i++) {
     rf = stepRefs[i];
     if (!rf) { continue; }
-    a = abs[i];
+    a = abs[i]; kd = rk(stepW.rows[i]); rf.tb.hidden = true;
     if (!same || a === null || stepBlankRow(stepW.rows[i])) {
       rf.ck.textContent = ''; rf.ck.className = 'sc';
       if (rf.plan !== undefined) { rf.at.textContent = rf.plan; }
@@ -580,21 +586,26 @@ function stepClockRefresh() {
       continue;
     }
     off = pauseShift(t, a, now);
-    if (a === 0) { rf.ck.textContent = 'Started'; rf.ck.className = 'sc done'; rf.at.title = ''; continue; }
-    rf.at.textContent = fmt(a + off) + (i === lastIdx ? ' - cooking finished' : '');
+    if (a === 0 && kd === 'timed') { rf.ck.textContent = 'Started'; rf.ck.className = 'sc done'; rf.at.title = ''; continue; }
+    rf.at.textContent = (kd === 'check' ? 'Check at ' : (kd === 'rem' ? 'Reminder at ' : '')) + fmt(a + off) + (i === lastIdx ? ' - cooking finished' : '');
     rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : '';
+    if (kd === 'check') {
+      isG = !!t.gate && t.gate.k === cidx[i];
+      rf.tb.hidden = !isG;
+      if (isG) { rf.ck.textContent = 'waiting for you'; rf.ck.className = 'sc'; continue; }
+    }
     if (t.start + a <= ref) { rf.ck.textContent = 'done'; rf.ck.className = 'sc done'; }
     else { rf.ck.textContent = clockText(orig + a + off); rf.ck.className = 'sc'; }
   }
   sbPause.hidden = !(t.phase === 'running' || t.phase === 'paused');
-  sbPause.textContent = (t.phase === 'paused') ? 'Resume' : 'Pause';
-  sbPause.title = (t.phase === 'paused') ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer';
+  sbPause.textContent = t.gate ? 'Tick' : ((t.phase === 'paused') ? 'Resume' : 'Pause');
+  sbPause.title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : (t.phase === 'paused') ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer';
   sbPause.className = (t.phase === 'paused') ? 'st' : 'pz';
   sbLive.hidden = !live;
-  if (live) { sbLive.textContent = same ? ('This timer is ' + (t.phase === 'paused' ? 'paused' : 'running') + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start.') : 'Edits apply the next time you press Start.'; }
+  if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start.') : 'Edits apply the next time you press Start.'; }
 }
 function stepRefresh() {
-  var abs = stepTimes(stepW), i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1;
+  var abs = stepTimes(stepW), i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1, kd;
   for (i = 0; i < stepW.rows.length; i++) {
     r = stepW.rows[i]; rf = stepRefs[i];
     if (!rf) { continue; }
@@ -602,7 +613,10 @@ function stepRefresh() {
     n++;
     if (abs[i] === null) { rf.at.textContent = String(r.v).replace(/\s+/g, '') === '' ? 'needs a time' : '?'; rf.at.className = 'sr bad'; bad++; continue; }
     rf.at.className = 'sr';
-    if (abs[i] === 0) { rf.at.textContent = 'Start (no alarm)'; } else { rf.at.textContent = fmt(abs[i]); alarms++; if (abs[i] > last) { last = abs[i]; lastIdx = i; } }
+    kd = rk(r);
+    if (kd === 'check') { rf.at.textContent = 'Check at ' + fmt(abs[i]); }
+    else if (kd === 'rem') { rf.at.textContent = 'Reminder at ' + fmt(abs[i]); }
+    else if (abs[i] === 0) { rf.at.textContent = 'Start (no alarm)'; } else { rf.at.textContent = fmt(abs[i]); alarms++; if (abs[i] > last) { last = abs[i]; lastIdx = i; } }
   }
   if (lastIdx >= 0 && stepRefs[lastIdx]) { stepRefs[lastIdx].at.textContent += ' - cooking finished'; }
   sbNote.textContent = bad ? 'Fix the rows marked in red.' : (n ? (n + (n === 1 ? ' step' : ' steps') + ', ' + alarms + (alarms === 1 ? ' alarm' : ' alarms') + (alarms ? ', cooking finished at ' + fmt(last) : '') + '.') : 'Type each step and its time. Use 0 for the starting step.');
@@ -610,12 +624,15 @@ function stepRefresh() {
   stepClockRefresh();
 }
 function stepRow(i) {
-  var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td');
+  var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
   var a = document.createElement('input'), v = document.createElement('input'), at = document.createElement('span'), bu = document.createElement('button'), bd = document.createElement('button'), bx = document.createElement('button');
   c0.className = 'n'; c0.textContent = String(i + 1); c3.className = 'r'; c4.className = 'b';
   a.type = 'text'; a.className = 'sa'; a.placeholder = 'Add ingredient, saute, ingredient, stir, turn, baste, etc.'; a.value = r.a;
   v.type = 'text'; v.className = 'sv'; v.placeholder = i === 0 ? '0' : 'e.g. 5'; v.value = r.v;
-  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck);
+  [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
+  ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
+  ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
+  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; ckc.appendChild(tb);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { stepW.rows[i].a = a.value; stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
@@ -625,9 +642,9 @@ function stepRow(i) {
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
   c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
-  tr.appendChild(c0); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
+  tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
-  stepRefs[i] = { a: a, v: v, at: at, ck: ck };
+  stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts };
 }
 function stepRender() {
   var i;
@@ -669,6 +686,38 @@ sbBasis.onchange = function () { if (stepW) { stepW.basis = sbBasis.value; stepR
 document.getElementById('sbAdd').onclick = function () { if (stepW) { stepAdd(true); } };
 document.getElementById('sbClear').onclick = function () { if (stepW) { stepW.rows = [stepBlank(), stepBlank(), stepBlank()]; stepRender(); } };
 sbPause.onclick = function () { if (stepT && (stepT.phase === 'running' || stepT.phase === 'paused')) { pauseResume(stepT); tick(); stepClockRefresh(); } };
+var sbImport = document.getElementById('sbImport'), sbFile = document.getElementById('sbFile');
+document.getElementById('importAll').onclick = function () { document.getElementById('importFiles').click(); };
+document.getElementById('importFiles').onchange = function () {
+  var inp = this, files = Array.prototype.slice.call(inp.files || []);
+  if (!files.length) { return; }
+  Promise.all(files.map(function (f) {
+    return readTextFile(f).then(function (txt) { return { name: f.name, rec: parseRecipeText(txt) }; }, function () { return { name: f.name, rec: 'The file could not be read.' }; });
+  })).then(function (res) {
+    var free = timers.filter(isEmptyTimer), lines = [], k = 0;
+    res.forEach(function (r) {
+      if (typeof r.rec === 'string') { lines.push(r.name + ': ' + r.rec); }
+      else if (k >= free.length) { lines.push(r.name + ': no empty timer row left, so it was not loaded.'); }
+      else { applyRecipe(free[k], r.rec); lines.push(r.name + ': loaded into timer ' + (free[k].i + 1) + ' (' + r.rec.w.rows.length + ' steps).'); k++; }
+    });
+    inp.value = '';
+    importInfo('Import recipes', lines.join('\n'));
+  });
+};
+sbImport.onclick = function () { if (stepW) { sbFile.click(); } };
+sbFile.onchange = function () {
+  var f = sbFile.files && sbFile.files[0];
+  if (!f || !stepW) { return; }
+  readTextFile(f).then(function (txt) {
+    var rec = parseRecipeText(txt), n = stepW ? stepClean(stepW).length : 0;
+    sbFile.value = '';
+    if (!stepT || !stepW) { return; }
+    if (typeof rec === 'string') { importInfo('Import recipe', f.name + ': ' + rec); return; }
+    if (!n) { stepReplace(rec); return; }
+    cfAsk('Import recipe', 'This timer already has ' + n + (n === 1 ? ' step' : ' steps') + '. Replace them with the recipe, or add the recipe at the end?',
+      [{ t: 'Cancel' }, { t: 'Replace the ' + n + (n === 1 ? ' step' : ' steps'), c: 'n', f: function () { stepReplace(rec); } }, { t: 'Add to the end', c: 'y', f: function () { stepAddEnd(rec); } }]);
+  }, function () { sbFile.value = ''; importInfo('Import recipe', 'The file could not be read.'); });
+};
 sbBox.onclick = function (e) { if (e.target === sbBox) { closeSteps(); } };
 document.getElementById('sbClose').onclick = closeSteps;
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sbBox.hidden) { closeSteps(); } });
@@ -716,7 +765,7 @@ function start(t) {
   t.sched = sch ? sch.list : null; t.cur = sch ? sch.startAct : ''; t.runKey = (sch && t.steps) ? stepKey(t.steps) : '';
   t.endMs = sch ? sch.list[sch.list.length - 1].ms : (cnt > 0 ? cnt * ims : 0);
   t.start = Date.now();
-  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = [];
+  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null;
   t.nextDue = t.start + (t.sched ? t.sched[0].ms : ims);
   t.phase = 'running'; t.pausedAt = 0;
   if (sch && sch.note) { msg(t, sch.note); }
@@ -726,7 +775,7 @@ function start(t) {
 }
 function stopTimer(t) {
   stopRing(t);
-  if (t.phase === 'running' || t.phase === 'paused') { t.phase = 'stopped'; t.nextDue = 0; t.pausedAt = 0; }
+  if (t.phase === 'running' || t.phase === 'paused') { t.phase = 'stopped'; t.nextDue = 0; t.pausedAt = 0; t.gate = null; }
 }
 /* Warning pop-up: asks before a running or paused timer is stopped or restarted. Each choice is { t: button text, c: style class, f: what to do }. The FIRST button is the safe one and has the focus. Escape or a click outside closes the pop-up and changes nothing. It does not freeze the page, so the timers keep running while it is open. */
 var cfBox = document.getElementById('cfBox'), cfTitle = document.getElementById('cfTitle'), cfMsg = document.getElementById('cfMsg'), cfBtns = document.getElementById('cfBtns');
@@ -746,10 +795,11 @@ function cfAsk(title, msg, choices) {
 }
 cfBox.onclick = function (e) { if (e.target === cfBox) { cfClose(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cfBox.hidden) { cfClose(); } });
-function cfResume(t) { return function () { if (t.phase === 'paused') { pauseResume(t); tick(); } }; }
+function cfResume(t) { return function () { if (t.phase === 'paused' && !t.gate) { pauseResume(t); tick(); } }; }
 function cfPause(t) { return function () { if (t.phase === 'running') { pauseResume(t); tick(); } }; }
 function askStop(t) {
   var p = (t.phase === 'paused');
+  if (t.gate) { cfAsk('Stop the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Stopping ends it and you would lose your place.', [{ t: 'Keep waiting' }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]); return; }
   if (t.phase !== 'running' && !p) { stopTimer(t); return; }
   cfAsk(p ? 'Stop the paused timer?' : 'Stop the running timer?',
     label(t) + ' is ' + (p ? 'paused' : 'running') + '. Stopping ends it, and Restart would begin again from the start, so you would lose your place. ' + (p ? 'To carry on where you left off, choose Resume.' : 'To keep your place, choose Pause instead.'),
@@ -758,6 +808,7 @@ function askStop(t) {
 }
 function askRestart(t) {
   var p = (t.phase === 'paused'), go = function () { start(t); save(); };
+  if (t.gate) { cfAsk('Restart the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Restart begins again from the start.', [{ t: 'Keep waiting' }, { t: 'Restart from the start', c: 'n', f: go }]); return; }
   if (t.phase !== 'running' && !p) { go(); return; }
   cfAsk('Restart the ' + (p ? 'paused' : 'running') + ' timer?',
     label(t) + ' is ' + (p ? 'paused' : 'running') + '. Restart begins again from the start and clears its progress and any time paused. ' + (p ? 'To carry on where you left off, choose Resume.' : 'To leave it running, choose Keep running.'),
@@ -774,6 +825,7 @@ function askStopAll() {
 /* Pause / Resume: while paused the clock stands still; on Resume every remaining alarm moves later by the time spent paused. */
 function pauseResume(t) {
   var d;
+  if (t.gate) { tickGate(t); return; }
   if (t.phase === 'running') { stopRing(t); t.phase = 'paused'; t.pausedAt = Date.now(); }
   else if (t.phase === 'paused') {
     d = Date.now() - t.pausedAt; if (!t.pauses) { t.pauses = []; } t.pauses.push({ at: t.pausedAt - t.start, len: d });
@@ -783,7 +835,7 @@ function pauseResume(t) {
 }
 function resetTimer(t, withSound) {
   stopRing(t);
-  t.phase = 'ready'; t.pausedAt = 0;
+  t.phase = 'ready'; t.pausedAt = 0; t.gate = null;
   t.nextDue = 0;
   t.n = 0; t.rung = 0; t.missed = 0; t.count = 0;
   msg(t, '');
@@ -801,10 +853,119 @@ function resetTimer(t, withSound) {
   draw(t, Date.now());
   save();
 }
+/* ---------- recipes: hold-and-tick steps, reminders and import ---------- */
+/* A Check row holds the clock like an automatic pause until you tick it; then every later step moves later by the wait. A Reminder row sounds at its time and never holds anything up. */
+function remindNow(t, e) {
+  t.action = e.act;
+  startRing(t, 1);
+  msg(t, 'Reminder: ' + e.act + ' (' + new Date().toLocaleTimeString() + ')');
+}
+function gateStart(t, e) {
+  var now = Date.now();
+  t.gate = e; t.phase = 'paused'; t.pausedAt = t.nextDue;
+  startRing(t, 1); t.gateNext = now + 60000;
+  t.action = e.act; t.alarmText = 'Waiting for you at ' + new Date(now).toLocaleTimeString();
+  if (chkBig.checked) { t.ack = true; }
+  if (chkNote.checked && window.Notification && Notification.permission === 'granted') {
+    try { new Notification(label(t) + ' - ' + e.act, { body: 'Waiting for you', tag: 'ia' + t.i, requireInteraction: true }); } catch (e5) {}
+  }
+}
+function tickGate(t) {
+  var d;
+  if (!t.gate || t.phase !== 'paused') { return; }
+  stopRing(t);
+  d = Date.now() - t.pausedAt;
+  if (!t.pauses) { t.pauses = []; }
+  t.pauses.push({ at: t.pausedAt - t.start, len: d });
+  t.start += d; t.gate = null; t.pausedAt = 0; t.phase = 'running';
+  t.n++;
+  if (t.count > 0 && t.n >= t.count) { t.nextDue = 0; t.phase = 'finished'; }
+  else { t.nextDue = t.start + t.sched[t.n].ms; }
+}
+function rnum(x) { return String(Math.round(x * 1000) / 1000); }
+function recipeToSteps(obj) {
+  var rows = [], T = 0, T0, i, j, s, m, d, text, ev, x, at, ee, n = 0, title;
+  if (!obj || typeof obj !== 'object' || !Array.isArray(obj.steps) || !obj.steps.length) { return 'This file has no "steps" list. Is it a recipe file for this timer?'; }
+  if (obj.format && obj.format !== 'cooking-timer-recipe') { return 'This file says its format is "' + obj.format + '", not "cooking-timer-recipe".'; }
+  title = String(obj.title || '').replace(/^\s+|\s+$/g, '');
+  for (i = 0; i < obj.steps.length; i++) {
+    s = obj.steps[i];
+    if (!s || (s.type !== 'check' && s.type !== 'timer')) { return 'Step ' + (i + 1) + ' needs "type": "check" or "timer".'; }
+    text = String(s.text || '').replace(/^\s+|\s+$/g, '');
+    if (!text) { return 'Step ' + (i + 1) + ' has no "text".'; }
+    d = String(s.detail || '');
+    if (s.type === 'check') { rows.push({ a: text, v: rnum(T), k: 'check', d: d }); continue; }
+    m = Number(s.minutes);
+    if (!(m * 60 >= MIN_SEC)) { return 'Step ' + (i + 1) + ' (' + text + ') needs "minutes" of at least ' + MIN_SEC + ' seconds.'; }
+    T0 = T; T = T + m;
+    rows.push({ a: text, v: rnum(T), k: 'timed', d: d });
+    if (Array.isArray(s.during)) {
+      for (j = 0; j < s.during.length; j++) {
+        ev = s.during[j]; x = String((ev && ev.text) || '').replace(/^\s+|\s+$/g, '');
+        if (!x) { return 'Step ' + (i + 1) + ' (' + text + '): a "during" reminder has no "text".'; }
+        if (Number(ev.every_minutes) > 0) {
+          ee = Number(ev.every_minutes);
+          for (at = ee; at < m - 1e-9 && n < 300; at += ee) { rows.push({ a: x, v: rnum(T0 + at), k: 'rem', d: '' }); n++; }
+        } else if (Number(ev.at_minutes) > 0 && Number(ev.at_minutes) < m) {
+          rows.push({ a: x, v: rnum(T0 + Number(ev.at_minutes)), k: 'rem', d: '' });
+        } else { return 'Step ' + (i + 1) + ' (' + text + '): reminder "' + x + '" needs "every_minutes" or an "at_minutes" inside the timer.'; }
+      }
+    }
+  }
+  rows = rows.map(function (r, idx) { return { r: r, idx: idx, t: Number(r.v) }; }).sort(function (p, q) { return (p.t - q.t) || (p.idx - q.idx); }).map(function (p) { return p.r; });
+  return { title: title, w: { unit: 'minutes', basis: 'start', rows: rows } };
+}
+function parseRecipeText(txt) {
+  var o;
+  try { o = JSON.parse(txt); } catch (e) { return 'The file is not valid JSON (' + e.message + ').'; }
+  return recipeToSteps(o);
+}
+function readTextFile(f) {
+  return new Promise(function (res, rej) {
+    var fr;
+    if (f.text) { f.text().then(res, rej); return; }
+    fr = new FileReader(); fr.onload = function () { res(String(fr.result)); }; fr.onerror = function () { rej(fr.error); }; fr.readAsText(f);
+  });
+}
+function isEmptyTimer(t) { return t.phase === 'ready' && !t.steps && t.q('.lab').value.replace(/\s+/g, '') === '' && t.q('.ev').value === '' && t.q('.tot').value === ''; }
+function applyRecipe(t, rec) {
+  t.steps = rec.w;
+  if (rec.title) { t.q('.lab').value = rec.title; }
+  t.q('.mode').value = 'Step table';
+  applyMode(t); updateStepSummary(t); syncStepTotal(t); save();
+}
+function stepReplace(rec) {
+  if (!stepT || !stepW) { return; }
+  stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = rec.w.rows;
+  sbUnit.value = 'minutes'; sbBasis.value = 'start';
+  if (rec.title) { stepT.q('.lab').value = rec.title; sbTitle.textContent = 'Steps for ' + label(stepT); }
+  stepRender();
+}
+function stepAddEnd(rec) {
+  var abs, i, r, last = 0, nr = [];
+  if (!stepT || !stepW) { return; }
+  abs = stepTimes(stepW);
+  for (i = 0; i < stepW.rows.length; i++) {
+    r = stepW.rows[i];
+    if (stepBlankRow(r)) { continue; }
+    if (abs[i] === null) { cfAsk('Import recipe', 'Fix the rows marked in red first, then import again.', [{ t: 'OK', c: 'y' }]); return; }
+    if (abs[i] > last) { last = abs[i]; }
+    nr.push({ a: r.a, v: rnum(abs[i] / 60000), k: rk(r), d: r.d || '' });
+  }
+  rec.w.rows.forEach(function (x) { nr.push({ a: x.a, v: rnum(Number(x.v) + last / 60000), k: x.k, d: x.d }); });
+  stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = nr;
+  sbUnit.value = 'minutes'; sbBasis.value = 'start';
+  if (rec.title && stepT.q('.lab').value.replace(/\s+/g, '') === '') { stepT.q('.lab').value = rec.title; sbTitle.textContent = 'Steps for ' + label(stepT); }
+  stepRender();
+}
+function importInfo(title, text) { cfAsk(title, text, [{ t: 'OK', c: 'y' }]); }
 function serve(t, now) {
-  var grace = Math.min(t.intervalMs / 2, 120000);
+  var grace = Math.min(t.intervalMs / 2, 120000), e;
   while (t.phase === 'running' && t.nextDue && now >= t.nextDue) {
-    if (now - t.nextDue <= grace) { t.rung++; ringNow(t); } else { t.missed++; }
+    e = t.sched ? t.sched[t.n] : null;
+    if (e && e.kd === 'check') { gateStart(t, e); return; }
+    if (e && e.kd === 'rem') { if (now - t.nextDue <= grace) { t.rung++; remindNow(t, e); } else { t.missed++; } }
+    else if (now - t.nextDue <= grace) { t.rung++; ringNow(t); } else { t.missed++; }
     t.n++;
     if (t.count > 0 && t.n >= t.count) { t.nextDue = 0; t.phase = 'finished'; }
     else { t.nextDue = t.sched ? t.start + t.sched[t.n].ms : t.start + (t.n + 1) * t.intervalMs; }
@@ -831,10 +992,10 @@ function paintRow(t) {
   for (k = 0; k < cells.length; k++) { cells[k].style.backgroundColor = bg; }
 }
 function draw(t, now) {
-  var st = t.ring ? 'Ringing' : NAMES[t.phase], ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
+  var st = t.gate ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
   var live = (t.phase === 'running' || t.phase === 'finished' || pz);
   var s = t.q('.stt'), p;
-  s.textContent = st; t.q('.pz').textContent = pz ? 'Resume' : 'Pause'; t.q('.pz').title = pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || pz); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
+  s.textContent = st; t.q('.pz').textContent = t.gate ? 'Tick' : (pz ? 'Resume' : 'Pause'); t.q('.pz').classList.toggle('tick', !!t.gate); t.q('.pz').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || pz); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
   s.className = 'stt s-' + st; s.parentNode.classList.toggle('sty', st === 'Ringing');
   t.tr.className = t.ring ? 'ring' : '';
   paintRow(t);
@@ -849,7 +1010,7 @@ function draw(t, now) {
     t.q('.pc').textContent = '';
     t.q('.lf').textContent = (t.phase === 'running' || pz) ? 'No limit' : '';
   }
-  t.q('.nx').textContent = ((t.phase === 'running' || pz) && t.nextDue) ? (pz ? fmt(t.nextDue - ref) + ' (paused)' : fmt(t.nextDue - now) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + nowAct(t) + nextAct(t) : '';
+  t.q('.nx').textContent = t.gate ? ('Waiting for you:\n' + t.gate.act) : ((t.phase === 'running' || pz) && t.nextDue) ? (pz ? fmt(t.nextDue - ref) + ' (paused)' : fmt(t.nextDue - now) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + nowAct(t) + nextAct(t) : '';
 }
 var pip = null, pipRows = [], popPending = false, pipFitN = -1, pipNeedFit = false;
 function openPop(auto) {
@@ -880,7 +1041,7 @@ function openPop(auto) {
       var r = d.createElement('div'), tx = d.createElement('div'), n = d.createElement('div'), i = d.createElement('div'), b = d.createElement('button');
       r.className = 'r'; tx.className = 't'; n.className = 'n'; i.className = 'i';
       b.type = 'button'; b.textContent = 'Dismiss';
-      b.onclick = function () { stopRing(t); tick(); };
+      b.onclick = function () { if (t.gate) { tickGate(t); } else { stopRing(t); } tick(); };
       tx.appendChild(n); tx.appendChild(i); r.appendChild(tx); r.appendChild(b);
       box.appendChild(r);
       pipRows.push({ r: r, n: n, i: i, b: b });
@@ -920,11 +1081,11 @@ function updatePop(now) {
     o.r.style.display = on ? 'flex' : 'none';
     if (!on) { return; }
     any = true;
-    o.n.textContent = label(t) + (t.ack && t.action ? ' - ' + t.action : (t.cur ? ' - ' + t.cur : ''));
-    o.i.textContent = t.ack ? (t.alarmText + (t.phase === 'finished' ? ' - finished' : '')) :
+    o.n.textContent = label(t) + (t.gate ? ' - ' + t.gate.act : t.ack && t.action ? ' - ' + t.action : (t.cur ? ' - ' + t.cur : ''));
+    o.i.textContent = t.gate ? ('Waiting for you - ' + fmt(now - t.pausedAt) + ' so far') : t.ack ? (t.alarmText + (t.phase === 'finished' ? ' - finished' : '')) :
       ((t.phase === 'paused' ? 'Paused - next alarm in ' : 'Next alarm in ') + fmt(t.nextDue - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now)) + nextAct(t).replace('\n', ' - ') + (t.count ? ('   |   left ' + fmt(t.start + endMsOf(t) - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now))) : ''));
-    o.r.className = t.ack ? 'r a' : 'r';
-    o.b.style.display = t.ack ? '' : 'none';
+    o.r.className = (t.ack || t.gate) ? 'r a' : 'r';
+    o.b.style.display = (t.ack || t.gate) ? '' : 'none'; o.b.textContent = t.gate ? 'Tick' : 'Dismiss';
   });
   d = pip.document.getElementById('e');
   if (d) { d.style.display = any ? 'none' : 'block'; }
@@ -933,7 +1094,7 @@ function updatePop(now) {
 function showAlerts() {
   var box = document.getElementById('alertBox'), list = document.getElementById('abList');
   var act = timers.filter(function (t) { return t.ack; });
-  var sig = act.map(function (t) { return t.i + ':' + t.rung + ':' + t.phase + ':' + (t.ring ? 1 : 0) + ':' + label(t) + ':' + (t.action || ''); }).join('|');
+  var sig = act.map(function (t) { return t.i + ':' + t.rung + ':' + t.phase + ':' + (t.ring ? 1 : 0) + ':' + label(t) + ':' + (t.action || '') + ':' + (t.gate ? 'g' : ''); }).join('|');
   if (sig === abSig) { return; }
   abSig = sig;
   list.innerHTML = '';
@@ -943,8 +1104,8 @@ function showAlerts() {
     nm.textContent = label(t);
     dt.textContent = t.alarmText + (t.phase === 'finished' ? ' (last alarm - timer finished)' : '');
     b.type = 'button';
-    b.textContent = t.ring ? 'Silence and dismiss' : 'Dismiss';
-    b.onclick = function () { stopRing(t); tick(); };
+    b.textContent = t.gate ? 'Tick - done' : (t.ring ? 'Silence and dismiss' : 'Dismiss');
+    b.onclick = function () { if (t.gate) { tickGate(t); } else { stopRing(t); } tick(); };
     tx.appendChild(nm);
     if (t.action) { ac = document.createElement('div'); ac.className = 'ac'; ac.textContent = t.action; tx.appendChild(ac); }
     tx.appendChild(dt); row.appendChild(tx); row.appendChild(b);
@@ -957,6 +1118,7 @@ function tick() {
   timers.forEach(function (t) {
     try {
       if (t.phase === 'running') { serve(t, now); }
+      if (t.gate && t.phase === 'paused' && now >= t.gateNext) { startRing(t, 1); t.gateNext = now + 60000; }
       serviceRing(t, now);
       draw(t, now);
     } catch (e) { showErr('timer ' + (t.i + 1) + ': ' + e.message); }
