@@ -74,7 +74,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
-.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; margin-left:6px; } .skb[hidden] { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
+.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbPause[hidden] { display:none; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 8px; min-height:24px; } .sbnx.w { color:#9b3d1f; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
@@ -90,7 +90,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT11</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT12</small></h1>
 
 
 
@@ -208,6 +208,7 @@ td.nx { white-space:pre-line; }
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" hidden>Pause</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
+<div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
@@ -477,7 +478,7 @@ function msg(t, text) { t.q('.msg').textContent = text || ''; }
 /* Step table: a list of steps, each with an action and a time (the wait after the previous step, or counted from Start). */
 var stepT = null, stepW = null, stepRefs = [];
 var sbBox = document.getElementById('stepBox'), sbBody = document.getElementById('sbBody'), sbUnit = document.getElementById('sbUnit'), sbBasis = document.getElementById('sbBasis');
-var sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
+var sbNext = document.getElementById('sbNext'), sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
 function rk(r) { return (r && (r.k === 'check' || r.k === 'rem')) ? r.k : 'timed'; }
 function stepBlank() { return { a: '', v: '', k: 'timed', d: '' }; }
 function stepDefault() { return { unit: 'minutes', basis: 'gap', rows: [stepBlank(), stepBlank(), stepBlank()] }; }
@@ -599,6 +600,21 @@ function stepProgress() {
     if (cur >= 0) { for (i = 0; i < stepW.rows.length; i++) { if (cidx[i] === cur && stepRefs[i]) { try { stepRefs[i].tr.scrollIntoView({ block: 'center' }); } catch (e) {} break; } } }
   }
 }
+/* The line at the top of the Edit steps window: the time until the timer's next alarm, or what it is waiting for. */
+function stepNextText(t) {
+  var now = Date.now(), e, kind, ref;
+  if (t.gate) { return 'Waiting for you: ' + t.gate.act + '   (waiting ' + fmt(now - t.pausedAt) + ')'; }
+  if (t.phase === 'running' || t.phase === 'paused') {
+    if (!t.nextDue) { return ''; }
+    e = t.sched ? t.sched[t.n] : null;
+    kind = e ? (e.kd === 'check' ? ' (Check)' : (e.kd === 'rem' ? ' (reminder)' : '')) : '';
+    ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now;
+    return (t.phase === 'paused' ? 'Paused - next alarm in ' + fmt(t.nextDue - ref) : 'Next alarm in ' + fmt(t.nextDue - ref) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + (e && e.act ? ': ' + e.act : '') + kind;
+  }
+  if (t.phase === 'finished') { return 'Finished.'; }
+  if (t.phase === 'stopped') { return 'Stopped.'; }
+  return 'Not started yet. Press Start.';
+}
 function stepClockRefresh() {
   var t = stepT, live, same, abs, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
   if (!t || !stepW) { return; }
@@ -645,6 +661,7 @@ function stepClockRefresh() {
   sbStop.title = (t.phase === 'running' || t.phase === 'paused') ? 'Stop this timer. A warning asks first. Shift+click stops without asking.' : 'This timer is not running.';
   sbLive.hidden = !live;
   if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start.') : 'Edits apply the next time you press Start.'; }
+  sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepProgress();
 }
 function stepRefresh() {
@@ -679,7 +696,7 @@ function stepRow(i) {
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
   ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
-  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; ckc.appendChild(tb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; ckc.appendChild(sk);
+  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { if (a.value.indexOf('\n') >= 0) { a.value = a.value.replace(/\s*[\r\n]+\s*/g, ' '); } stepW.rows[i].a = a.value; stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
@@ -1810,3 +1827,5 @@ window.iaReady = true;
 
 </body>
 </html>
+
+
