@@ -105,7 +105,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT29</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT30</small></h1>
 
 
 
@@ -708,6 +708,7 @@ function stepClockRefresh() {
   sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepInfoButtons(t);
   stepProgress();
+  stepGrowCheck();
 }
 function stepRefresh() {
   var pl = stepPlan(stepW), abs = pl.eff, i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1, kd, skN = 0;
@@ -732,6 +733,16 @@ function stepRefresh() {
 /* The step text box is a text area that grows to show the whole step. It is measured only while the window is open. */
 function stepGrow(a) { a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
 function stepGrowAll() { var i; if (sbBox.hidden) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
+/* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick, Dismiss and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
+var stepGrowSig = '';
+function stepGrowCheck() {
+  var sig, i, a;
+  if (sbBox.hidden || !stepT) { return; }
+  sig = [stepCurShown, stepT.gate ? stepT.gate.k : -1, stepT.phase, sbBox.clientWidth].join('|');
+  if (sig !== stepGrowSig) { stepGrowSig = sig; stepGrowAll(); return; }
+  for (i = 0; i < stepRefs.length; i++) { a = stepRefs[i] && stepRefs[i].a; if (a && a.scrollHeight > a.clientHeight + 1) { stepGrow(a); } }
+}
+window.addEventListener('resize', function () { stepGrowSig = ''; stepGrowAll(); });
 window.addEventListener('resize', stepGrowAll);
 /* The Skip box of a step. Before the timer runs it only changes the table. While the timer runs or is paused it changes the plan at once: a coming step is taken out of (or put back into) the schedule; the step in progress, or a Check that is waiting, asks first and then skips like the Skip and Tick buttons. Steps that are already behind the timer cannot be changed. */
 function stepNonBlankIndex(i) {
