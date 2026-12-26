@@ -89,7 +89,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
-.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbTick[hidden], .tkm[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
+.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbTick[hidden], .tkm[hidden], #sbMute[hidden], .mu[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
@@ -105,7 +105,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT24</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT25</small></h1>
 
 
 
@@ -174,7 +174,7 @@ td.nx { white-space:pre-line; }
 <h3>Starting, stopping and resetting</h3>
 <ul>
 <li><b>Start</b> begins that timer. Once a timer has run, finished or been stopped, the button reads <b>Restart</b>: it runs the timer again from the beginning with the same settings, or with any changes you make to the boxes first. If a choice is missing, a message under Status says which one.</li>
-<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the Edit steps window cannot do its job, a message box now says why instead of doing nothing.</li>
+<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the Edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it.</li>
 <li><b>Stop</b> ends the timer and silences it. It also ends a paused timer. If the timer is running or paused, a warning asks first, with the safe choice highlighted: for a paused timer choose <b>Resume</b> to carry on, for a running timer choose <b>Keep running</b> or <b>Pause instead</b>. <b>Restart</b> and <b>Stop all</b> ask in the same way. Press Escape to close a warning without changing anything. To skip the warning, hold <b>Shift</b> while you click <b>Stop</b>, <b>Restart</b> or <b>Stop all</b>: it then acts at once. Shift+click does not work on a touch screen.</li>
 <li><b>Reset</b> stops the timer, clears its progress and empties Timer Label, Action, Interval Time (or the steps), Total Time and the unit boxes. It sets Ring Timing to At the end only and Ring Repeat to Until silenced, and keeps the Ring Sound. The small ▾ button beside Reset opens two choices: <b>Reset, keep sound</b> (same as Reset) and <b>Reset + sound</b>, which also clears the Ring Sound, any chosen audio file or web address, and the Stop after boxes (back to 15 s).</li>
 <li><b>Start all</b>, <b>Stop all</b>, <b>Reset all</b> and <b>Silence all</b> in the top bar work on every timer. The small ▾ beside <b>Reset all</b> offers the same two choices for every timer: keep the sounds, or clear them too.</li>
@@ -222,7 +222,7 @@ td.nx { white-space:pre-line; }
 </ul>
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
-<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
+<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared" disabled>Ingredients</button><button type="button" id="sbSrc" title="Show where this recipe comes from" disabled>Source</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
@@ -496,7 +496,7 @@ function msg(t, text) { t.q('.msg').textContent = text || ''; }
 /* Step table: a list of steps, each with an action and a time (the wait after the previous step, or counted from Start). */
 var stepT = null, stepW = null, stepRefs = [];
 var sbBox = document.getElementById('stepBox'), sbBody = document.getElementById('sbBody'), sbUnit = document.getElementById('sbUnit'), sbBasis = document.getElementById('sbBasis');
-var sbTick = document.getElementById('sbTick'), sbReset = document.getElementById('sbReset'), sbDismiss = document.getElementById('sbDismiss'), sbNext = document.getElementById('sbNext'), sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
+var sbMute = document.getElementById('sbMute'), sbTick = document.getElementById('sbTick'), sbReset = document.getElementById('sbReset'), sbDismiss = document.getElementById('sbDismiss'), sbNext = document.getElementById('sbNext'), sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
 function rk(r) { return (r && (r.k === 'check' || r.k === 'rem')) ? r.k : 'timed'; }
 function stepBlank() { return { a: '', v: '', k: 'timed', d: '', s: false }; }
 function stepDefault() { return { unit: 'minutes', basis: 'gap', rows: [stepBlank(), stepBlank(), stepBlank()] }; }
@@ -640,7 +640,7 @@ function stepProgress() {
 /* The line at the top of the Edit steps window: the time until the timer's next alarm, or what it is waiting for. */
 function stepNextText(t) {
   var now = Date.now(), e, kind, ref;
-  if (t.gate) { return 'Waiting for you: ' + t.gate.act + '   (waiting ' + fmt(now - t.pausedAt) + ')'; }
+  if (t.gate) { return 'Waiting for you: ' + t.gate.act + '   (waiting ' + fmt(now - t.pausedAt) + ')' + (t.gateMute ? ' - sound muted' : ''); }
   if (t.phase === 'running' || t.phase === 'paused') {
     if (!t.nextDue) { return ''; }
     e = t.sched ? t.sched[t.n] : null;
@@ -704,6 +704,7 @@ function stepClockRefresh() {
   sbLive.hidden = !live;
   if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start, except the Skip boxes, which apply at once.') : 'Edits apply the next time you press Start.'; }
   sbDismiss.hidden = !(t.gate || t.ring || t.ack); sbDismiss.disabled = !(t.ring || t.ack);
+  sbMute.hidden = !t.gate; sbMute.textContent = t.gateMute ? 'Unmute' : 'Mute'; sbMute.title = t.gateMute ? 'Turn the repeating sound back on for this Check' : 'Stop this Check from repeating its sound. Dismiss only silences the sound that is playing.';
   sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepInfoButtons(t);
   stepProgress();
@@ -917,6 +918,7 @@ sbDismiss.onclick = function () {
   dismissSound(t);
   tick(); stepClockRefresh();
 };
+sbMute.onclick = function () { var t = stepT; if (!t || !t.gate) { return; } muteGate(t); tick(); stepClockRefresh(); };
 sbReset.onclick = function () {
   var t = stepT;
   if (!t) { return; }
@@ -1007,7 +1009,7 @@ function start(t) {
   t.sched = sch ? sch.list : null; t.cur = sch ? sch.startAct : ''; t.runKey = (sch && t.steps) ? stepKey(t.steps) : '';
   t.endMs = sch ? sch.list[sch.list.length - 1].ms : (cnt > 0 ? cnt * ims : 0);
   t.start = Date.now();
-  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null; t.skipped = {};
+  t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null; t.gateMute = false; t.skipped = {};
   t.nextDue = t.start + (t.sched ? t.sched[0].ms : ims);
   t.phase = 'running'; t.pausedAt = 0;
   if (sch && sch.note) { msg(t, sch.note); }
@@ -1017,7 +1019,7 @@ function start(t) {
 }
 function stopTimer(t) {
   stopRing(t);
-  if (t.phase === 'running' || t.phase === 'paused') { t.phase = 'stopped'; t.nextDue = 0; t.pausedAt = 0; t.gate = null; }
+  if (t.phase === 'running' || t.phase === 'paused') { t.phase = 'stopped'; t.nextDue = 0; t.pausedAt = 0; t.gate = null; t.gateMute = false; }
 }
 /* Warning pop-up: asks before a running or paused timer is stopped or restarted. Each choice is { t: button text, c: style class, f: what to do }. The FIRST button is the safe one and has the focus. Escape or a click outside closes the pop-up and changes nothing. It does not freeze the page, so the timers keep running while it is open. */
 var cfBox = document.getElementById('cfBox'), cfTitle = document.getElementById('cfTitle'), cfMsg = document.getElementById('cfMsg'), cfBtns = document.getElementById('cfBtns');
@@ -1085,7 +1087,7 @@ function pauseResume(t) {
 }
 function resetTimer(t, withSound) {
   stopRing(t);
-  t.phase = 'ready'; t.pausedAt = 0; t.gate = null;
+  t.phase = 'ready'; t.pausedAt = 0; t.gate = null; t.gateMute = false;
   t.nextDue = 0;
   t.n = 0; t.rung = 0; t.missed = 0; t.count = 0;
   msg(t, '');
@@ -1112,7 +1114,7 @@ function remindNow(t, e) {
 }
 function gateStart(t, e) {
   var now = Date.now();
-  t.gate = e; t.phase = 'paused'; t.pausedAt = t.nextDue;
+  t.gate = e; t.gateMute = false; t.phase = 'paused'; t.pausedAt = t.nextDue;
   startRing(t, 1); t.gateNext = now + 60000;
   t.action = e.act; t.alarmText = 'Waiting for you at ' + new Date(now).toLocaleTimeString();
   if (chkBig.checked) { t.ack = true; }
@@ -1122,6 +1124,8 @@ function gateStart(t, e) {
 }
 /* Dismiss: silence the sound that is playing and close the big alert. The timer keeps waiting, and the once-a-minute repeat of a waiting Check carries on (it makes a sound but does not open the alert again). */
 function dismissSound(t) { stopRing(t); }
+/* Mute: stop a waiting Check from repeating its sound, and silence what is playing. Press it again (Unmute) to bring the sound back (the next repeat is a minute later). Ticking, Stop, Restart and Reset clear it, so the next Check sounds as usual. */
+function muteGate(t) { if (!t.gate) { return; } t.gateMute = !t.gateMute; if (t.gateMute) { stopRing(t); } else { t.gateNext = Date.now() + 60000; } }
 function tickGate(t) {
   var d;
   if (!t.gate || t.phase !== 'paused') { return; }
@@ -1129,7 +1133,7 @@ function tickGate(t) {
   d = Date.now() - t.pausedAt;
   if (!t.pauses) { t.pauses = []; }
   t.pauses.push({ at: t.pausedAt - t.start, len: d });
-  t.start += d; t.gate = null; t.pausedAt = 0; t.phase = 'running';
+  t.start += d; t.gate = null; t.gateMute = false; t.pausedAt = 0; t.phase = 'running';
   t.n++;
   if (t.count > 0 && t.n >= t.count) { t.nextDue = 0; t.phase = 'finished'; }
   else { t.nextDue = t.start + t.sched[t.n].ms; }
@@ -1420,7 +1424,7 @@ function draw(t, now) {
   var st = t.gate ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
   var live = (t.phase === 'running' || t.phase === 'finished' || pz);
   var s = t.q('.stt'), p;
-  s.textContent = st; t.q('.pz').textContent = (pz && !t.gate) ? 'Resume' : 'Pause'; t.q('.pz').classList.remove('tick'); t.q('.tkm').hidden = !t.gate; t.q('.tkm').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : ''; t.q('.dm').hidden = !t.gate; t.q('.dm').disabled = !(t.ring || t.ack); t.q('.pz').title = t.gate ? 'The clock is already held while this check waits. Press Tick to carry on.' : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || (pz && !t.gate)); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
+  s.textContent = st; t.q('.pz').textContent = (pz && !t.gate) ? 'Resume' : 'Pause'; t.q('.pz').classList.remove('tick'); t.q('.tkm').hidden = !t.gate; t.q('.tkm').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : ''; t.q('.dm').hidden = !t.gate; t.q('.dm').disabled = !(t.ring || t.ack); t.q('.mu').hidden = !t.gate; t.q('.mu').textContent = t.gateMute ? 'Unmute' : 'Mute'; t.q('.pz').title = t.gate ? 'The clock is already held while this check waits. Press Tick to carry on.' : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || (pz && !t.gate)); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
   s.className = 'stt s-' + st; s.parentNode.classList.toggle('sty', st === 'Ringing');
   t.tr.className = t.ring ? 'ring' : '';
   paintRow(t);
@@ -1520,12 +1524,12 @@ function updatePop(now) {
 function showAlerts() {
   var box = document.getElementById('alertBox'), list = document.getElementById('abList');
   var act = timers.filter(function (t) { return t.ack; });
-  var sig = act.map(function (t) { return t.i + ':' + t.rung + ':' + t.phase + ':' + (t.ring ? 1 : 0) + ':' + label(t) + ':' + (t.action || '') + ':' + (t.gate ? 'g' : ''); }).join('|');
+  var sig = act.map(function (t) { return t.i + ':' + t.rung + ':' + t.phase + ':' + (t.ring ? 1 : 0) + ':' + label(t) + ':' + (t.action || '') + ':' + (t.gate ? 'g' : '') + (t.gateMute ? 'm' : ''); }).join('|');
   if (sig === abSig) { return; }
   abSig = sig;
   list.innerHTML = '';
   act.forEach(function (t) {
-    var ac, row = document.createElement('div'), tx = document.createElement('div'), nm = document.createElement('div'), dt = document.createElement('div'), b = document.createElement('button'), b2 = document.createElement('button');
+    var ac, row = document.createElement('div'), tx = document.createElement('div'), nm = document.createElement('div'), dt = document.createElement('div'), b = document.createElement('button'), b2 = document.createElement('button'), b3 = document.createElement('button');
     row.className = 'ai'; tx.className = 'txt'; nm.className = 'nm'; dt.className = 'dt';
     nm.textContent = label(t);
     dt.textContent = t.alarmText + (t.phase === 'finished' ? ' (last alarm - timer finished)' : '');
@@ -1535,7 +1539,7 @@ function showAlerts() {
     tx.appendChild(nm);
     if (t.action) { ac = document.createElement('div'); ac.className = 'ac'; ac.textContent = t.action; tx.appendChild(ac); }
     tx.appendChild(dt); row.appendChild(tx); row.appendChild(b);
-    if (t.gate) { b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.onclick = function () { dismissSound(t); tick(); }; row.appendChild(b2); }
+    if (t.gate) { b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.onclick = function () { dismissSound(t); tick(); }; row.appendChild(b2); b3.type = 'button'; b3.textContent = t.gateMute ? 'Unmute' : 'Mute'; b3.title = 'Stop this Check from repeating its sound'; b3.onclick = function () { muteGate(t); tick(); }; row.appendChild(b3); }
     list.appendChild(row);
   });
   box.hidden = (act.length === 0);
@@ -1545,7 +1549,7 @@ function tick() {
   timers.forEach(function (t) {
     try {
       if (t.phase === 'running') { serve(t, now); }
-      if (t.gate && t.phase === 'paused' && now >= t.gateNext) { startRing(t, 1); t.gateNext = now + 60000; }
+      if (t.gate && !t.gateMute && t.phase === 'paused' && now >= t.gateNext) { startRing(t, 1); t.gateNext = now + 60000; }
       serviceRing(t, now);
       draw(t, now);
     } catch (e) { showErr('timer ' + (t.i + 1) + ': ' + e.message); }
@@ -2049,7 +2053,7 @@ function addRow(i) {
     '<label class="file">Stop after <input type="number" class="num cut" min="0" step="1" value="15"> s (0 = whole file)</label>' +
     '<input type="file" class="fin" hidden></div>' +
     '<div class="webbox" hidden><select class="web"></select> <input type="text" class="url" placeholder="https://.../sound.mp3" hidden><div class="wmsg file"></div><label class="file">Stop after <input type="number" class="num wcut" min="0" step="1" value="15"> s (0 = whole sound)</label></div></td>' +
-    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="tkm" title="Tick this item when it is done" hidden>Tick</button> <button type="button" class="dm" title="Silence the sound and close the big alert; the timer keeps waiting for you to tick" hidden>Dismiss</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
+    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="tkm" title="Tick this item when it is done" hidden>Tick</button> <button type="button" class="dm" title="Silence the sound and close the big alert; the timer keeps waiting for you to tick" hidden>Dismiss</button> <button type="button" class="mu" title="Stop this Check from repeating its sound" hidden>Mute</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
     '<td><span class="stt s-Ready">Ready</span><div class="msg"></div></td>' +
     '<td><progress class="pg" max="1" value="0"></progress> <span class="pc"></span></td>' +
     '<td class="nx"></td><td class="lf"></td><td class="rg"></td>';
@@ -2059,7 +2063,7 @@ function addRow(i) {
   timers.push(t);
   t.q('.st').onclick = function (e) { if (e && e.shiftKey) { start(t); save(); } else { askRestart(t); } };
   t.q('.sp').onclick = function (e) { if (e && e.shiftKey) { stopTimer(t); tick(); } else { askStop(t); } }; t.q('.sp').title = 'Stop this timer. If it is running or paused, a warning asks first. Shift+click stops without asking.'; t.q('.pz').onclick = function () { if (t.gate) { return; } pauseResume(t); tick(); }; t.q('.tkm').onclick = function () { if (t.gate) { tickGate(t); tick(); } };
-  t.q('.dm').onclick = function () { dismissSound(t); tick(); };
+  t.q('.dm').onclick = function () { dismissSound(t); tick(); }; t.q('.mu').onclick = function () { muteGate(t); tick(); };
   t.q('.rs').onclick = function () { resetTimer(t); tick(); }; t.q('.rsm').onclick = function (e) { e.stopPropagation(); if (!rsMenu.hidden && rsTimer === t) { closeRsMenu(); } else { openRsMenu(t, t.q('.rsm')); } };
   t.q('.rmf').onclick = function () { clearFile(t); };
   t.q('.alb').onchange = function () {
