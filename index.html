@@ -69,8 +69,10 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
 #sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
 /* Edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
+/* Alternate row shading, as in the main timer table: first row white, second light blue. The grey (done, skipped) and green (current) rules below come later, so they win. */
+#sbTab tr:nth-child(even) td { background:#C4DFFA; }
 #sbTab tr.sdone td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sdone textarea.sa, #sbTab tr.sdone input.sv, #sbTab tr.sdone select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sdone .sr, #sbTab tr.sdone .sc { color:#8c8c8c; font-weight:400; }
-#sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
+.stip { font-size:12px; line-height:1.3; color:#6b6b6b; font-style:italic; margin-top:3px; } .stip:empty { display:none; } #sbTab tr.scur .stip { color:#2c5a38; } #sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
@@ -79,6 +81,11 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .ingl, .srcl { overflow:auto; } .ig { font-weight:700; color:#2f6fb3; margin:12px 0 4px; } .ii { display:flex; align-items:baseline; gap:10px; padding:6px 4px; border-bottom:1px solid #e4e4e4; font-size:17px; cursor:pointer; } .ii input { width:20px; height:20px; flex:none; } .ii .it { flex:none; max-width:70%; } .ii .in { font-size:13px; color:#666666; } .ii.done { background:#f0f0f0; } .ii.done .it { color:#8c8c8c; text-decoration:line-through; }
 .ingb { display:flex; justify-content:space-between; gap:10px; margin-top:12px; } .sg { margin:0 0 14px; } .sg h3 { margin:0 0 6px; font-size:18px; } .sl { margin:4px 0; font-size:16px; line-height:1.4; } .sl a { color:#0000cc; word-break:break-all; } .srcc { margin-left:10px; font-size:13px; padding:2px 10px; }
 .sbi { margin-left:auto; display:flex; gap:10px; } .sbi button:disabled { opacity:0.45; cursor:not-allowed; }
+/* Save a recipe file pop-up */
+#svBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #svBox[hidden] { display:none; }
+.svp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:760px; max-width:94vw; max-height:92vh; overflow:auto; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .svp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
+#svText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; background:var(--fill); color:#0000cc; } .svl { display:block; margin:10px 0 4px; font-weight:600; } #svName { width:min(420px, 80%); }
+.svs { margin:8px 0; font-size:14px; min-height:20px; color:#333333; } .svs.ok { color:#0E3F22; font-weight:600; } .svs.bad { color:#c0392b; font-weight:600; }
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
@@ -98,7 +105,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT19</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT22</small></h1>
 
 
 
@@ -138,7 +145,7 @@ td.nx { white-space:pre-line; }
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
   <select id="rfSel" hidden title="Pick a recipe to load it into the next empty timer row"></select>
-  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button>
+  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="svOpen" title="Paste the text of a recipe file and save it as a .json file">Save recipe...</button>
   <span id="rfNote" class="file"></span>
 </div>
 <div id="infoBox" hidden><div class="ib"><h2>How to use Recipe Timer</h2><div class="itxt">
@@ -156,7 +163,7 @@ td.nx { white-space:pre-line; }
 <h3>Step table</h3>
 <ul>
 <li>Choose <b>Step table</b> in Ring Timing when a recipe has steps at uneven times, for example saute the onions, add the eggplant 5 minutes later and the zucchini 15 minutes after that. Equal intervals (every 5 minutes) stay under Equal interval.</li>
-<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The arrows move a row and the cross deletes it. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
+<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The arrows move a row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
 <li>At the top of the table choose the <b>time unit</b> (seconds, minutes or hours) and how the times are counted. <b>The wait after the previous step</b> (the default) means each number is the wait since the step before, so 0, 5, 15 rings at 5 and 20 minutes. <b>Counted from the start</b> means each number is measured from when you press Start, so 0, 5, 15 rings at 5 and 15 minutes. The <b>Rings at</b> column shows the real time of each alarm so you can check it.</li>
 <li>A time with a colon is always hours and minutes: 1:30 is 1 hour 30 minutes. A plain number uses the unit you chose.</li>
 <li>A first time of 0 is the <b>starting step</b>. It does not ring. It shows as Now so you know what to do first. The Next alarm in column and the floating window show Now and Next while the timer runs.</li>
@@ -223,6 +230,7 @@ td.nx { white-space:pre-line; }
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
+<div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }). The page checks it, then saves it as a .json file. Nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here"></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svClear">Clear</button></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
 <div id="ivTip" hidden></div>
 <div id="alertBox" hidden><div class="ab"><h2>Time is up</h2><div id="abList"></div><div class="abtn"><button type="button" class="go" id="abAll">Dismiss all</button></div></div></div>
 <table>
@@ -789,7 +797,7 @@ function stepRow(i) {
   bu.onclick = function () { var x; if (i > 0) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i - 1]; stepW.rows[i - 1] = x; stepRender(); } };
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
-  c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
+  c1.appendChild(a); var tp = document.createElement('div'); tp.className = 'stip'; tp.textContent = r.d || ''; c1.appendChild(tp); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, sc: sc };
@@ -1903,6 +1911,79 @@ rfSel.onchange = async function () {
 };
 if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
 rfUpdate();
+/* ---------- save a recipe file ---------- */
+/* Paste the text of a recipe file, check it, and save it with the system Save window. The Save window IS the permission: the page can write only the one file you pick there, and gets no write access to the folder (the recipes folder stays read-only). Download needs no permission at all: the browser puts the file in Downloads. The text is never sent anywhere. */
+var svBox = document.getElementById('svBox'), svText = document.getElementById('svText'), svName = document.getElementById('svName'), svStatus = document.getElementById('svStatus');
+var svOk = false, svGood = '', svNameEdited = false;
+function svSay(text, cls) { svStatus.textContent = text; svStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+function svSlug(title) {
+  var s = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/g, '');
+  return (s || 'recipe') + '.json';
+}
+function svFixName(n) {
+  var s = String(n || '').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.]+|[\s.]+$/g, '');
+  s = s.replace(/(\.(json|txt))+$/i, '').replace(/[\s.]+$/g, '');
+  return (s ? s.slice(0, 80) : 'recipe') + '.json';
+}
+/* Cells copied from a sheet can arrive with each line wrapped in quotes and inner quotes doubled; undo that. */
+function svRepair(txt) {
+  return String(txt).split(/\r?\n/).map(function (l) { return (l.length > 1 && l.charAt(0) === '"' && l.charAt(l.length - 1) === '"') ? l.slice(1, -1).replace(/""/g, '"') : l; }).join('\n');
+}
+function svCheck() {
+  var txt = svText.value, rec, fixed;
+  svOk = false; svGood = '';
+  if (txt.replace(/\s+/g, '') === '') { svSay('Paste the recipe text above. It starts with { and ends with }.', ''); return; }
+  rec = parseRecipeText(txt);
+  if (typeof rec === 'string') { fixed = svRepair(txt); if (fixed !== txt) { rec = parseRecipeText(fixed); if (typeof rec !== 'string') { txt = fixed; } } }
+  if (typeof rec === 'string') { svSay(rec, 'bad'); return; }
+  svOk = true; svGood = txt.replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '') + '\n';
+  svSay('Valid recipe: ' + rec.w.rows.length + ' steps' + (rec.rcp ? ', ' + rec.rcp.ingredients.length + ' ingredients' : '') + '.', 'ok');
+  if (!svNameEdited || svName.value.replace(/\s+/g, '') === '') { svName.value = svSlug(rec.title); }
+}
+function svWrite() {
+  var name, opts, p;
+  svCheck();
+  if (!svOk) { return; }
+  name = svFixName(svName.value); svName.value = name; svNameEdited = true;
+  if (!window.showSaveFilePicker) { svSay('This browser cannot open a Save window. Use Download instead.', 'bad'); return; }
+  opts = { suggestedName: name, types: [{ description: 'Recipe file', accept: { 'application/json': ['.json'] } }] };
+  if (rfRoot) { opts.startIn = rfRoot; } else { opts.id = 'recipeSave'; opts.startIn = 'documents'; }
+  try { p = window.showSaveFilePicker(opts); }
+  catch (e) { try { delete opts.startIn; p = window.showSaveFilePicker(opts); } catch (e2) { svSay('The Save window could not be opened (' + ((e2 && e2.message) || 'error') + '). Use Download instead.', 'bad'); return; } }
+  p.then(function (h) {
+    return h.createWritable().then(function (w) { return w.write(svGood).then(function () { return w.close(); }); }).then(function () { return h; });
+  }).then(function (h) {
+    svSay('Saved ' + h.name + '. If it is in your recipes folder it now shows in the list.', 'ok');
+    if (rfRoot) { rfConnect(false); }
+  }).catch(function (e) {
+    if (e && e.name === 'AbortError') { svSay('Not saved: the Save window was closed.', ''); return; }
+    svSay('The file could not be saved (' + ((e && e.message) || 'unknown error') + '). Use Download instead.', 'bad');
+  });
+}
+function svDownload() {
+  var name, blob, url, a;
+  svCheck();
+  if (!svOk) { return; }
+  name = svFixName(svName.value); svName.value = name; svNameEdited = true;
+  try {
+    blob = new Blob([svGood], { type: 'application/json' }); url = URL.createObjectURL(blob);
+    a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    svSay('Downloaded ' + name + ' to your Downloads folder. Move it into your recipes folder, then press Refresh list.', 'ok');
+  } catch (e) { svSay('The download did not work (' + ((e && e.message) || 'error') + ').', 'bad'); }
+}
+function svOpenBox() { svBox.hidden = false; svCheck(); svText.focus(); }
+function svCloseBox() { svBox.hidden = true; }
+document.getElementById('svOpen').onclick = svOpenBox;
+document.getElementById('svClose').onclick = svCloseBox;
+document.getElementById('svSave').onclick = svWrite;
+document.getElementById('svDl').onclick = svDownload;
+document.getElementById('svClear').onclick = function () { svText.value = ''; svName.value = ''; svNameEdited = false; svCheck(); svText.focus(); };
+svText.oninput = svCheck;
+svName.oninput = function () { svNameEdited = true; };
+svName.onchange = function () { if (svName.value.replace(/\s+/g, '') !== '') { svName.value = svFixName(svName.value); } svNameEdited = true; };
+svBox.onclick = function (e) { if (e.target === svBox) { svCloseBox(); } };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !svBox.hidden) { svCloseBox(); } });
 
 /* ---------- screen wake lock ---------- */
 function wake() {
